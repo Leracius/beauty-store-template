@@ -1,0 +1,1379 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salvia &amp; Piel — Estética Clínica &amp; Boutique Skincare</title>
+    <meta
+      name="description"
+      content="Centro de estética clínica y boutique de dermocosmética botánica. Protocolos faciales, corporales, láser médico y skincare curado con reserva directa."
+    />
+    <meta property="og:title" content="Salvia &amp; Piel — Estética Clínica &amp; Boutique Skincare" />
+    <meta
+      property="og:description"
+      content="Centro de estética clínica y boutique de dermocosmética botánica con reserva rápida por WhatsApp."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean UI Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS v3 via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              alabaster: '#FAF8F5',
+              sand: '#F2EDE4',
+              espresso: '#2C2623',
+              taupe: '#6E655F',
+              sage: '#5B6E5C',
+              'sage-dark': '#495A4A',
+              terracotta: '#B87D64',
+            },
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        --bg-primary: #FAF8F5;
+        --bg-secondary: #F2EDE4;
+        --text-primary: #2C2623;
+        --text-secondary: #6E655F;
+        --accent-sage: #5B6E5C;
+        --accent-sage-hover: #495A4A;
+        --hairline: rgba(44, 38, 35, 0.08);
+      }
+
+      html {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        overflow-x: hidden;
+      }
+
+      .font-editorial {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+      }
+
+      .text-balance {
+        text-wrap: balance;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hairline-border {
+        border: 1px solid rgba(44, 38, 35, 0.08);
+      }
+
+      .hairline-t {
+        border-top: 1px solid rgba(44, 38, 35, 0.08);
+      }
+
+      .hairline-b {
+        border-bottom: 1px solid rgba(44, 38, 35, 0.08);
+      }
+
+      /* Warm desaturated map filter */
+      .warm-map-filter {
+        filter: grayscale(82%) sepia(18%) contrast(94%) brightness(101%);
+      }
+
+      /* Reveal transitions on scroll (respects reduced motion) */
+      .reveal-item {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal-item.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .reveal-item {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        * {
+          scroll-behavior: auto !important;
+        }
+      }
+
+      /* Subtle image zoom */
+      .editorial-image-wrap img {
+        transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .editorial-image-wrap:hover img {
+        transform: scale(1.03);
+      }
+
+      /* Modal panel transition */
+      .modal-backdrop {
+        transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .modal-panel {
+        transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Accordion smooth toggle via grid-template-rows */
+      .faq-answer-wrap {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 240ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .faq-item[data-open='true'] .faq-answer-wrap {
+        grid-template-rows: 1fr;
+      }
+      .faq-answer-inner {
+        overflow: hidden;
+      }
+      .faq-icon {
+        transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .faq-item[data-open='true'] .faq-icon {
+        transform: rotate(45deg);
+      }
+
+      /* Fallback architectural gradient when an image fails */
+      .img-fallback-bg {
+        background: linear-gradient(145deg, #F2EDE4 0%, #E7DFD3 100%);
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#FAF8F5] text-[#2C2623] selection:bg-[#5B6E5C]/15 selection:text-[#2C2623]">
+    <!-- Top Navigation Bar (Strict 3-Zone Contract: Brand — Links — 1 Primary Action) -->
+    <header class="bg-[#FAF8F5]/95 backdrop-blur-md hairline-b md:sticky md:top-0 z-40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-8">
+        <!-- Zone 1: Single-line brand wordmark -->
+        <a
+          href="#inicio"
+          id="nav-brand"
+          class="font-editorial text-2xl sm:text-[26px] font-semibold tracking-tight text-[#2C2623] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B6E5C]"
+        >
+          Salvia &amp; Piel
+        </a>
+
+        <!-- Zone 2: 4 single-line text links -->
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8 text-sm font-medium text-[#6E655F]">
+          <a
+            href="#tratamientos"
+            class="hover:text-[#2C2623] transition-colors duration-150 whitespace-nowrap shrink-0 underline-offset-4 hover:underline"
+          >
+            Tratamientos
+          </a>
+          <a
+            href="#tienda"
+            class="hover:text-[#2C2623] transition-colors duration-150 whitespace-nowrap shrink-0 underline-offset-4 hover:underline"
+          >
+            Tienda
+          </a>
+          <a
+            href="#nosotras"
+            class="hover:text-[#2C2623] transition-colors duration-150 whitespace-nowrap shrink-0 underline-offset-4 hover:underline"
+          >
+            Nosotras
+          </a>
+          <a
+            href="#ubicacion"
+            class="hover:text-[#2C2623] transition-colors duration-150 whitespace-nowrap shrink-0 underline-offset-4 hover:underline"
+          >
+            Ubicación
+          </a>
+        </nav>
+
+        <!-- Zone 3: Single primary CTA -->
+        <div class="flex items-center shrink-0">
+          <button
+            type="button"
+            data-open-booking
+            class="px-5 py-2.5 rounded-full bg-[#5B6E5C] hover:bg-[#495A4A] text-[#FAF8F5] text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B6E5C]"
+          >
+            Agendar Cita
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="inicio" class="pb-20 md:pb-0">
+      <!-- 1. Hero Section (Split Editorial Layout) -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 md:pt-16 md:pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          <!-- Left Copy Column -->
+          <div class="lg:col-span-7 flex flex-col justify-center">
+            <p id="hero-kicker" class="text-[13px] font-medium tracking-wide text-[#5B6E5C] mb-4">
+              Estética Clínica · Cuidado Consciente
+            </p>
+            <h1
+              id="hero-headline"
+              class="font-editorial text-[clamp(2.5rem,4.4vw,4rem)] leading-[1.06] font-medium text-[#2C2623] text-balance mb-6"
+            >
+              Piel saludable, luminosa y en equilibrio real
+            </h1>
+            <p id="hero-subtitle" class="text-base sm:text-[17px] leading-[1.65] text-[#6E655F] max-w-xl mb-8">
+              Protocolos faciales y corporales personalizados con aparatología médica certificada, dermocosmética botánica y atención por especialistas matriculadas.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-wrap items-center gap-4 mb-10">
+              <button
+                type="button"
+                id="hero-primary-cta"
+                data-open-booking
+                class="px-7 py-3.5 rounded-full bg-[#5B6E5C] hover:bg-[#495A4A] text-[#FAF8F5] text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B6E5C]"
+              >
+                Reservar turno
+              </button>
+              <a
+                href="#tratamientos"
+                id="hero-secondary-cta"
+                class="px-7 py-3.5 rounded-full hairline-border bg-transparent hover:bg-[#F2EDE4] text-[#2C2623] text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B6E5C]"
+              >
+                Explorar tratamientos
+              </a>
+            </div>
+
+            <!-- Quiet location & clinical note -->
+            <p id="hero-address-note" class="text-xs text-[#6E655F]">
+              Recoleta, Buenos Aires · Atención con turno previo y diagnóstico dérmico inicial
+            </p>
+          </div>
+
+          <!-- Right Arched Editorial Image Column -->
+          <div class="lg:col-span-5 flex">
+            <div
+              class="editorial-image-wrap relative w-full min-h-[420px] lg:min-h-[540px] rounded-t-[180px] rounded-b-2xl overflow-hidden bg-[#F2EDE4] hairline-border img-fallback-bg"
+            >
+              <img
+                id="hero-image"
+                src="/src/assets/images/hero_botanical_spa_1796523718740.jpg"
+                alt="Paciente relajada en suite luminosa de estética botánica"
+                referrerPolicy="no-referrer"
+                class="w-full h-full object-cover object-center"
+                onerror="this.style.display='none'"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-Width Trust Strip Below Hero Split -->
+        <div
+          id="trust-bar"
+          class="mt-12 pt-8 hairline-t grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
+        >
+          <!-- Hydrated from ESTETICA_CONFIG.hero.trustMetrics -->
+        </div>
+      </section>
+
+      <!-- 2. Menú de Tratamientos con Filtros -->
+      <section id="tratamientos" class="bg-[#F2EDE4]/55 hairline-t hairline-b py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div class="max-w-xl reveal-item">
+              <p class="text-[13px] font-medium text-[#5B6E5C] mb-2">Carta de Protocolos</p>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-[#2C2623] text-balance">
+                Tratamientos diseñados según tu biología cutánea
+              </h2>
+            </div>
+
+            <!-- Interactive Category Filter Tabs -->
+            <div
+              id="treatment-tabs"
+              role="tablist"
+              aria-label="Categorías de tratamientos"
+              class="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#FAF8F5] hairline-border rounded-full self-start lg:self-auto"
+            >
+              <!-- Hydrated from ESTETICA_CONFIG.treatmentCategories -->
+            </div>
+          </div>
+
+          <!-- Treatments Grid -->
+          <div id="treatments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Hydrated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Tienda / Productos Destacados (Boutique Skincare) -->
+      <section id="tienda" class="py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-item">
+            <div class="max-w-xl">
+              <p class="text-[13px] font-medium text-[#5B6E5C] mb-2">Boutique Dermocosmética</p>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-[#2C2623] text-balance">
+                Fórmulas esenciales para prolongar resultados en casa
+              </h2>
+            </div>
+            <p class="text-sm text-[#6E655F] max-w-sm">
+              Activos puros sin fragancias sintéticas. Asesoramiento sin cargo para armar tu rutina diaria.
+            </p>
+          </div>
+
+          <!-- 4-Product Grid -->
+          <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+            <!-- Hydrated from ESTETICA_CONFIG.products -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Experiencia y Especialistas -->
+      <section id="nosotras" class="bg-[#F2EDE4]/65 hairline-t hairline-b py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Architectural Sanctuary Split -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch mb-14 reveal-item">
+            <div class="lg:col-span-6">
+              <div class="editorial-image-wrap w-full h-full min-h-[320px] rounded-2xl overflow-hidden bg-[#F2EDE4] hairline-border img-fallback-bg">
+                <img
+                  id="clinic-image"
+                  src="/src/assets/images/clinic_team_sanctuary_1796523720851.jpg"
+                  alt="Sala de diagnóstico y recepción del centro estético"
+                  referrerPolicy="no-referrer"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 flex flex-col justify-center">
+              <p class="text-[13px] font-medium text-[#5B6E5C] mb-2">Criterio Clínico &amp; Calidez</p>
+              <h2 id="experience-title" class="font-editorial text-3xl sm:text-4xl font-medium text-[#2C2623] text-balance mb-5">
+                Rigor médico en un entorno pensado para bajar el ritmo
+              </h2>
+              <p id="experience-description" class="text-base leading-relaxed text-[#6E655F] mb-8">
+                Cada protocolo comienza con una evaluación dérmica individual. Trabajamos con insumos descartables, aparatología calibrada y formulaciones libres de fragancias irritantes.
+              </p>
+
+              <div id="experience-standards" class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 hairline-t">
+                <!-- Hydrated from ESTETICA_CONFIG.experience.standards -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Team Specialists Grid -->
+          <div class="reveal-item">
+            <h3 class="font-editorial text-2xl font-medium text-[#2C2623] mb-6">
+              Equipo profesional
+            </h3>
+            <div id="specialists-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <!-- Hydrated from ESTETICA_CONFIG.experience.specialists -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Testimonios y Preguntas Frecuentes -->
+      <section class="py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Testimonials -->
+          <div class="mb-20 reveal-item">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p class="text-[13px] font-medium text-[#5B6E5C] mb-2">Experiencia de Pacientes</p>
+                <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-[#2C2623]">
+                  Resultados reales, sin exageraciones
+                </h2>
+              </div>
+              <p id="testimonials-summary" class="text-sm text-[#6E655F] tabular-nums">
+                4.9 ★ promedio · 640+ reseñas verificadas
+              </p>
+            </div>
+
+            <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <!-- Hydrated from ESTETICA_CONFIG.testimonials -->
+            </div>
+          </div>
+
+          <!-- FAQ Accordion -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-14 hairline-t reveal-item">
+            <div class="lg:col-span-4">
+              <p class="text-[13px] font-medium text-[#5B6E5C] mb-2">Información Útil</p>
+              <h2 class="font-editorial text-3xl font-medium text-[#2C2623] text-balance mb-3">
+                Preguntas frecuentes antes de tu visita
+              </h2>
+              <p class="text-sm text-[#6E655F] leading-relaxed">
+                Resolvemos las dudas habituales sobre medios de pago, reprogramaciones y compras en la boutique.
+              </p>
+            </div>
+
+            <div id="faq-list" class="lg:col-span-8 divide-y divide-[#2C2623]/10 hairline-t hairline-b">
+              <!-- Hydrated from ESTETICA_CONFIG.faqs -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6. Ubicación & Footer Dividido -->
+    <footer id="ubicacion" class="bg-[#F2EDE4] hairline-t pt-16 pb-24 md:pb-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 hairline-b">
+          <!-- Left Contact & Hours Info -->
+          <div class="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <p class="text-[13px] font-medium text-[#5B6E5C] mb-2">Visitanos</p>
+              <h2 id="footer-brand" class="font-editorial text-3xl sm:text-4xl font-medium text-[#2C2623] mb-6">
+                Salvia &amp; Piel
+              </h2>
+
+              <div class="space-y-6 text-sm">
+                <div>
+                  <p class="text-xs font-medium text-[#6E655F] mb-1">Dirección</p>
+                  <p id="footer-address" class="text-[#2C2623] font-medium">
+                    Av. Alvear 1840, Piso 2 · Recoleta, Buenos Aires
+                  </p>
+                </div>
+
+                <div>
+                  <p class="text-xs font-medium text-[#6E655F] mb-2">Horarios de atención</p>
+                  <ul id="footer-hours" class="space-y-1.5 text-[#2C2623] tabular-nums">
+                    <!-- Hydrated from ESTETICA_CONFIG.hours -->
+                  </ul>
+                </div>
+
+                <div>
+                  <p class="text-xs font-medium text-[#6E655F] mb-1">Contacto directo</p>
+                  <p id="footer-contact-line" class="text-[#2C2623] tabular-nums">
+                    +54 11 4567-8900 · hola@salviaypiel.com
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 mt-8">
+              <a
+                id="footer-whatsapp-btn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-6 py-3 rounded-full bg-[#5B6E5C] hover:bg-[#495A4A] text-[#FAF8F5] text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0"
+              >
+                Escribir por WhatsApp
+              </a>
+              <button
+                type="button"
+                data-open-booking
+                class="px-6 py-3 rounded-full hairline-border bg-[#FAF8F5] hover:bg-white text-[#2C2623] text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Agendar Turno
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Warm Desaturated Map Embed -->
+          <div class="lg:col-span-7">
+            <div class="relative w-full h-72 sm:h-80 lg:h-full min-h-[300px] rounded-2xl overflow-hidden hairline-border bg-[#E9E2D6]">
+              <iframe
+                id="footer-map-iframe"
+                title="Mapa de ubicación del centro"
+                src="https://maps.google.com/maps?q=Avenida+Alvear+1840+Buenos+Aires&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="w-full h-full border-0 warm-map-filter"
+              ></iframe>
+              <a
+                id="footer-map-link"
+                href="https://maps.google.com/?q=Avenida+Alvear+1840+Buenos+Aires"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="absolute bottom-4 right-4 px-4 py-2 rounded-full bg-[#FAF8F5]/95 backdrop-blur-sm hairline-border text-xs font-medium text-[#2C2623] hover:bg-white transition-colors"
+              >
+                Abrir en Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiet Footer Bottom Bar -->
+        <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#6E655F]">
+          <p id="footer-copyright">
+            © 2026 Salvia &amp; Piel · Centro Habilitado · Dirección Médica Mat. 14892
+          </p>
+          <div class="flex items-center gap-6">
+            <a href="#tratamientos" class="hover:text-[#2C2623] transition-colors">Tratamientos</a>
+            <a href="#tienda" class="hover:text-[#2C2623] transition-colors">Tienda</a>
+            <a href="#nosotras" class="hover:text-[#2C2623] transition-colors">Especialistas</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Sticky Bottom CTA (compact 56px height, <15% viewport cap) -->
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md hairline-t px-4 py-2.5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p id="mobile-sticky-brand" class="text-xs font-semibold text-[#2C2623] truncate">Salvia &amp; Piel</p>
+          <p class="text-[11px] text-[#6E655F] truncate">Turnos y asesoramiento directo</p>
+        </div>
+        <button
+          type="button"
+          data-open-booking
+          class="px-5 py-2.5 rounded-full bg-[#5B6E5C] hover:bg-[#495A4A] text-[#FAF8F5] text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          Agendar Turno
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Booking Modal -->
+    <div
+      id="booking-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+    >
+      <!-- Backdrop -->
+      <div
+        id="modal-backdrop"
+        class="modal-backdrop fixed inset-0 bg-[#2C2623]/45 backdrop-blur-[2px] opacity-0"
+      ></div>
+
+      <!-- Modal Content -->
+      <div
+        id="modal-panel"
+        class="modal-panel relative z-10 w-full max-w-lg rounded-2xl bg-[#FAF8F5] hairline-border shadow-xl p-6 sm:p-8 opacity-0 scale-95 max-h-[92vh] overflow-y-auto"
+      >
+        <div class="flex items-start justify-between gap-4 mb-6">
+          <div>
+            <p class="text-xs font-medium text-[#5B6E5C] mb-1">Reserva Rápida</p>
+            <h3 id="modal-title" class="font-editorial text-2xl sm:text-3xl font-medium text-[#2C2623]">
+              Agendá tu turno por WhatsApp
+            </h3>
+          </div>
+          <button
+            type="button"
+            id="close-modal-btn"
+            aria-label="Cerrar ventana de reserva"
+            class="w-10 h-10 rounded-full hairline-border flex items-center justify-center text-[#6E655F] hover:text-[#2C2623] hover:bg-[#F2EDE4] transition-colors shrink-0 cursor-pointer"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="booking-form" class="space-y-5">
+          <!-- Name -->
+          <div>
+            <label for="booking-name" class="block text-xs font-medium text-[#2C2623] mb-1.5">
+              Tu nombre
+            </label>
+            <input
+              id="booking-name"
+              type="text"
+              placeholder="Ej. María Laura"
+              class="w-full px-4 py-2.5 rounded-xl bg-white hairline-border text-sm text-[#2C2623] placeholder:text-[#6E655F]/60 focus:outline-none focus:border-[#5B6E5C]"
+            />
+          </div>
+
+          <!-- Treatment select -->
+          <div>
+            <label for="booking-treatment" class="block text-xs font-medium text-[#2C2623] mb-1.5">
+              Tratamiento de interés
+            </label>
+            <select
+              id="booking-treatment"
+              class="w-full px-4 py-2.5 rounded-xl bg-white hairline-border text-sm text-[#2C2623] focus:outline-none focus:border-[#5B6E5C]"
+            >
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <!-- Day & Time Slot -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="booking-day" class="block text-xs font-medium text-[#2C2623] mb-1.5">
+                Preferencia de día
+              </label>
+              <select
+                id="booking-day"
+                class="w-full px-4 py-2.5 rounded-xl bg-white hairline-border text-sm text-[#2C2623] focus:outline-none focus:border-[#5B6E5C]"
+              >
+                <option value="Esta semana">Esta semana</option>
+                <option value="Próxima semana">Próxima semana</option>
+                <option value="Lunes a Miércoles">Lunes a Miércoles</option>
+                <option value="Jueves o Viernes">Jueves o Viernes</option>
+                <option value="Sábado">Sábado</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="booking-slot" class="block text-xs font-medium text-[#2C2623] mb-1.5">
+                Franja horaria
+              </label>
+              <select
+                id="booking-slot"
+                class="w-full px-4 py-2.5 rounded-xl bg-white hairline-border text-sm text-[#2C2623] focus:outline-none focus:border-[#5B6E5C]"
+              >
+                <option value="Mañana (09:30 – 13:00)">Mañana (09:30 – 13:00)</option>
+                <option value="Tarde (13:00 – 17:00)">Tarde (13:00 – 17:00)</option>
+                <option value="Vespertino (17:00 – 20:00)">Vespertino (17:00 – 20:00)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Optional notes -->
+          <div>
+            <label for="booking-notes" class="block text-xs font-medium text-[#2C2623] mb-1.5">
+              Observación opcional
+            </label>
+            <input
+              id="booking-notes"
+              type="text"
+              placeholder="Ej. Primera visita / piel sensible"
+              class="w-full px-4 py-2.5 rounded-xl bg-white hairline-border text-sm text-[#2C2623] placeholder:text-[#6E655F]/60 focus:outline-none focus:border-[#5B6E5C]"
+            />
+          </div>
+
+          <!-- Live message preview -->
+          <div class="rounded-xl bg-[#F2EDE4]/80 hairline-border p-4">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <p class="text-[11px] font-medium text-[#6E655F]">Vista previa del mensaje</p>
+              <button
+                type="button"
+                id="copy-message-btn"
+                class="text-[11px] font-medium text-[#5B6E5C] hover:text-[#2C2623] transition-colors cursor-pointer"
+              >
+                Copiar texto
+              </button>
+            </div>
+            <p id="booking-preview" class="text-xs leading-relaxed text-[#2C2623] whitespace-pre-line"></p>
+          </div>
+
+          <!-- Submit Actions -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <a
+              id="booking-whatsapp-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 text-center px-6 py-3.5 rounded-full bg-[#5B6E5C] hover:bg-[#495A4A] text-[#FAF8F5] text-sm font-medium transition-colors duration-150 whitespace-nowrap"
+            >
+              Continuar en WhatsApp
+            </a>
+            <button
+              type="button"
+              id="cancel-modal-btn"
+              class="px-5 py-3.5 rounded-full hairline-border text-sm font-medium text-[#6E655F] hover:text-[#2C2623] hover:bg-[#F2EDE4] transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Cerrar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         CONFIGURACIÓN EDITABLE DE PLANTILLA (PERSONALIZAR EN < 2 MINUTOS)
+         ======================================================================= -->
+    <script>
+      const ESTETICA_CONFIG = {
+        brand: {
+          name: 'Salvia & Piel',
+          tagline: 'Estética Clínica & Botánica',
+          year: '2026',
+          licenseNote: 'Centro Habilitado · Dirección Médica Mat. 14892',
+        },
+        contact: {
+          whatsappNumber: '5491145678900',
+          whatsappDisplay: '+54 11 4567-8900',
+          email: 'hola@salviaypiel.com',
+          address: 'Av. Alvear 1840, Piso 2 · Recoleta, Buenos Aires',
+          neighborhoodNote: 'Recoleta, Buenos Aires · Atención con turno previo y diagnóstico dérmico inicial',
+          mapEmbedUrl:
+            'https://maps.google.com/maps?q=Avenida+Alvear+1840+Buenos+Aires&t=&z=15&ie=UTF8&iwloc=&output=embed',
+          mapDirectUrl: 'https://maps.google.com/?q=Avenida+Alvear+1840+Buenos+Aires',
+        },
+        hours: [
+          { days: 'Lunes a Viernes', time: '09:30 – 20:00' },
+          { days: 'Sábados', time: '10:00 – 16:00' },
+          { days: 'Domingos', time: 'Cerrado' },
+        ],
+        hero: {
+          kicker: 'Estética Clínica · Cuidado Consciente',
+          headline: 'Piel saludable, luminosa y en equilibrio real',
+          subtitle:
+            'Protocolos faciales y corporales personalizados con aparatología médica certificada, dermocosmética botánica y atención por especialistas matriculadas.',
+          primaryCta: 'Reservar turno',
+          secondaryCta: 'Explorar tratamientos',
+          image: '/src/assets/images/hero_botanical_spa_1796523718740.jpg',
+          imageAlt: 'Paciente relajada en suite luminosa de estética botánica',
+          trustMetrics: [
+            { title: 'Profesionales matriculadas', detail: 'Dirección médica permanente' },
+            { title: 'Tecnología aprobada', detail: 'Equipos certificados ANMAT / FDA' },
+            { title: '4.9 ★ en reseñas', detail: 'Más de 640 pacientes verificadas' },
+            { title: 'Bioseguridad clínica', detail: 'Insumos estériles en cada sesión' },
+          ],
+        },
+        treatmentCategories: [
+          { id: 'facial', label: 'Facial' },
+          { id: 'corporal', label: 'Corporal' },
+          { id: 'laser', label: 'Depilación / Láser' },
+          { id: 'masajes', label: 'Masajes' },
+        ],
+        treatments: [
+          {
+            id: 'facial-hidratacion',
+            category: 'facial',
+            protocolTag: 'Piel sensible · Luminosidad',
+            name: 'Higiene Profunda & Barrera Botánica',
+            benefit:
+              'Extracción ultrasónica suave, activos calmantes de centella y máscara hidroplástica para restaurar hidratación sin irritar.',
+            duration: '60 min',
+            price: '$48.000',
+          },
+          {
+            id: 'facial-dermaplaning',
+            category: 'facial',
+            protocolTag: 'Textura uniforme · Renovación',
+            name: 'Renovación Enzimática + Vitaminas',
+            benefit:
+              'Exfoliación controlada con ácidos suaves y aporte antioxidante de vitamina C estabilizada para devolver uniformidad al tono.',
+            duration: '50 min',
+            price: '$54.000',
+          },
+          {
+            id: 'facial-radiofrecuencia',
+            category: 'facial',
+            protocolTag: 'Firmeza · Óvalo facial',
+            name: 'Radiofrecuencia Tripolar + Péptidos',
+            benefit:
+              'Estimulación térmica progresiva de colágeno en dermis profunda combinada con drenaje manual y sérum reafirmante.',
+            duration: '65 min',
+            price: '$66.000',
+          },
+          {
+            id: 'corporal-drenaje',
+            category: 'corporal',
+            protocolTag: 'Circulación · Livianidad',
+            name: 'Drenaje Linfático Clínico + Presoterapia',
+            benefit:
+              'Protocolo descongestionante para piernas cansadas y retención de líquidos, ideal en posoperatorios o rutinas intensas.',
+            duration: '60 min',
+            price: '$52.000',
+          },
+          {
+            id: 'corporal-modelado',
+            category: 'corporal',
+            protocolTag: 'Tonicidad · Tejido firme',
+            name: 'HIFU Corporal & Radiofrecuencia Focal',
+            benefit:
+              'Tratamiento no invasivo dirigido a flacidez localizada en abdomen, brazos o cara interna de muslos con medición previa.',
+            duration: '75 min',
+            price: '$89.000',
+          },
+          {
+            id: 'corporal-peeling',
+            category: 'corporal',
+            protocolTag: 'Espalda · Renovación',
+            name: 'Pulido Corporal con Sales & Karité',
+            benefit:
+              'Exfoliación mineral de grano fino seguida de envoltura nutritiva con manteca de karité orgánica y aceites prensados en frío.',
+            duration: '55 min',
+            price: '$49.000',
+          },
+          {
+            id: 'laser-soprano-piernas',
+            category: 'laser',
+            protocolTag: 'Diode Trío · Indoloro',
+            name: 'Depilación Láser Médica — Piernas & Cavado',
+            benefit:
+              'Tecnología láser de triple longitud de onda refrigerada a -4 °C, segura en fototipos claros a oscuros durante todo el año.',
+            duration: '45 min',
+            price: '$62.000',
+          },
+          {
+            id: 'laser-axilas-bozo',
+            category: 'laser',
+            protocolTag: 'Sesión rápida · Cabezal zafiro',
+            name: 'Depilación Láser Médica — Axilas & Rostro',
+            benefit:
+              'Aplicación precisa en zonas delicadas con evaluación dermatológica previa y gel conductor hipoalergénico.',
+            duration: '25 min',
+            price: '$31.000',
+          },
+          {
+            id: 'laser-luz-pulsada',
+            category: 'laser',
+            protocolTag: 'Manchas · Rojeces',
+            name: 'Luz Pulsada Intensa (IPL) Facial',
+            benefit:
+              'Fotorejuvenecimiento médico para atenuar léntigos solares, capilares visibles y rojeces difusas en rostro y escote.',
+            duration: '40 min',
+            price: '$78.000',
+          },
+          {
+            id: 'masaje-kobido',
+            category: 'masajes',
+            protocolTag: 'Lifting manual · Tensión mandibular',
+            name: 'Masaje Facial Kobido & Descontracturante',
+            benefit:
+              'Maniobras rítmicas japonesas sobre musculatura facial, cuello y trapecios para aliviar bruxismo y revitalizar la expresión.',
+            duration: '55 min',
+            price: '$46.000',
+          },
+          {
+            id: 'masaje-californiano',
+            category: 'masajes',
+            protocolTag: 'Sistema nervioso · Calma',
+            name: 'Masaje Descontracturante Profundo con Salvia',
+            benefit:
+              'Trabajo miofascial lento con aceite tibio de salvia y lavanda para liberar sobrecargas cervicales y lumbares.',
+            duration: '60 min',
+            price: '$50.000',
+          },
+          {
+            id: 'masaje-piedras',
+            category: 'masajes',
+            protocolTag: 'Termoterapia · Descanso',
+            name: 'Ritual de Piedras Basálticas Tibias',
+            benefit:
+              'Combinación de masaje sueco y calor mineral localizado que reduce rigidez muscular y favorece el descanso nocturno.',
+            duration: '75 min',
+            price: '$59.000',
+          },
+        ],
+        products: [
+          {
+            id: 'prod-serum',
+            name: 'Sérum Reparador Niacinamida 10%',
+            skinType: 'Piel sensible · 30 ml',
+            description: 'Calma rojeces, equilibra el sebo y fortalece la función barrera con pantenol B5.',
+            price: '$34.500',
+            image: '/src/assets/images/product_serum_botanical_1796523718754.jpg',
+          },
+          {
+            id: 'prod-crema',
+            name: 'Crema Barrera Ceramidas & Escualano',
+            skinType: 'Piel seca a mixta · 50 ml',
+            description: 'Nutrición profunda de rápida absorción para recuperar confort tras tratamientos en gabinete.',
+            price: '$38.000',
+            image: '/src/assets/images/product_cream_barrier_1796523719944.jpg',
+          },
+          {
+            id: 'prod-limpiador',
+            name: 'Gel Limpiador Botánico pH 5.5',
+            skinType: 'Uso diario · 150 ml',
+            description: 'Limpieza suave sin sulfatos con extracto de manzanilla y avena coloidal.',
+            price: '$24.000',
+            image: '/src/assets/images/product_cleanser_gel_1796523719499.jpg',
+          },
+          {
+            id: 'prod-protector',
+            name: 'Fluido Solar Mineral FPS 50+',
+            skinType: 'Acabado invisible · 50 ml',
+            description: 'Protección UVA/UVB de amplio espectro sin residuo blanco ni fragancias añadidas.',
+            price: '$31.000',
+            image: '/src/assets/images/product_sunscreen_fluid_1796523720260.jpg',
+          },
+        ],
+        experience: {
+          title: 'Rigor médico en un entorno pensado para bajar el ritmo',
+          description:
+            'Cada protocolo comienza con una evaluación dérmica individual. Trabajamos con insumos descartables, aparatología calibrada y formulaciones libres de fragancias irritantes.',
+          image: '/src/assets/images/clinic_team_sanctuary_1796523720851.jpg',
+          standards: [
+            { title: 'Higiene clínica', detail: 'Esterilización certificada e insumos mono-uso.' },
+            { title: 'Evaluación previa', detail: 'Diagnóstico de piel antes de definir tu plan.' },
+            { title: 'Seguimiento real', detail: 'Guía post-sesión con tu especialista tratante.' },
+          ],
+          specialists: [
+            {
+              initials: 'SE',
+              name: 'Dra. Sofía Echeverría',
+              credential: 'Médica Dermatóloga · MN 142.890',
+              specialty: 'Láser médico, fotorejuvenecimiento y protocolos clínicos integrales.',
+            },
+            {
+              initials: 'CV',
+              name: 'Lic. Camila Villalba',
+              credential: 'Cosmiatra Universitaria · Mat. 4.812',
+              specialty: 'Recuperación de barrera cutánea, rosácea y peelings enzimáticos.',
+            },
+            {
+              initials: 'VM',
+              name: 'Lic. Valeria Méndez',
+              credential: 'Kinesióloga Estética · MN 9.340',
+              specialty: 'Drenaje linfático manual, radiofrecuencia corporal y masaje Kobido.',
+            },
+          ],
+        },
+        testimonials: [
+          {
+            quote:
+              'Llegué con la piel muy reactiva tras probar demasiados ácidos por mi cuenta. En dos sesiones de barrera botánica y ajustando mi rutina en casa desapareció la tirantez.',
+            author: 'Carolina Benítez',
+            context: 'Higiene Profunda & Barrera Botánica · Paciente hace 8 meses',
+          },
+          {
+            quote:
+              'Valoro muchísimo que te expliquen qué equipo usan y por qué. El espacio es silencioso, impecable y los horarios se respetan al minuto.',
+            author: 'Luciana Pereyra',
+            context: 'Depilación Láser Médica · 6 sesiones completadas',
+          },
+          {
+            quote:
+              'El masaje Kobido me cambió la tensión en la mandíbula y me enseñaron a usar solo tres productos de la tienda sin gastar de más.',
+            author: 'Martina Salgado',
+            context: 'Masaje Facial Kobido & Boutique Skincare',
+          },
+        ],
+        faqs: [
+          {
+            question: '¿Qué medios de pago aceptan en el centro y la tienda?',
+            answer:
+              'Aceptamos tarjetas de crédito y débito, transferencia bancaria inmediata y efectivo. En packs de tratamientos corporales o láser médico ofrecemos hasta 3 cuotas sin interés.',
+          },
+          {
+            question: '¿Cuál es la política de cancelación o reprogramación?',
+            answer:
+              'Podés reprogramar o cancelar tu turno sin cargo avisando por WhatsApp con al menos 24 horas de anticipación. De ese modo podemos ofrecer ese horario a otra paciente en lista de espera.',
+          },
+          {
+            question: '¿Necesito una evaluación previa antes de mi primer tratamiento?',
+            answer:
+              'Si es tu primera visita para protocolos con láser o aparatología, realizamos una evaluación dérmica de 15 minutos incluida al inicio de la cita para confirmar que el tratamiento sea seguro para tu piel.',
+          },
+          {
+            question: '¿Cómo funcionan los envíos de productos de skincare?',
+            answer:
+              'Podés retirar tu pedido en nuestro centro en Recoleta en el día, o solicitar envío por mensajería en CABA/GBA en 24–48 hs hábiles y correo a todo el país.',
+          },
+        ],
+      };
+
+      /* =======================================================================
+         MOTOR DE RENDERIZADO & INTERACCIONES
+         ======================================================================= */
+      document.addEventListener('DOMContentLoaded', () => {
+        let activeCategory = ESTETICA_CONFIG.treatmentCategories[0].id;
+
+        function buildWhatsAppUrl(message) {
+          const cleanNumber = ESTETICA_CONFIG.contact.whatsappNumber.replace(/\D/g, '');
+          return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+        }
+
+        // 1. Hydrate Static & Hero Content
+        function hydrateGeneral() {
+          document.getElementById('nav-brand').textContent = ESTETICA_CONFIG.brand.name;
+          document.getElementById('footer-brand').textContent = ESTETICA_CONFIG.brand.name;
+          document.getElementById('mobile-sticky-brand').textContent = ESTETICA_CONFIG.brand.name;
+
+          document.getElementById('hero-kicker').textContent = ESTETICA_CONFIG.hero.kicker;
+          document.getElementById('hero-headline').textContent = ESTETICA_CONFIG.hero.headline;
+          document.getElementById('hero-subtitle').textContent = ESTETICA_CONFIG.hero.subtitle;
+          document.getElementById('hero-primary-cta').textContent = ESTETICA_CONFIG.hero.primaryCta;
+          document.getElementById('hero-secondary-cta').textContent = ESTETICA_CONFIG.hero.secondaryCta;
+          document.getElementById('hero-address-note').textContent = ESTETICA_CONFIG.contact.neighborhoodNote;
+
+          const heroImg = document.getElementById('hero-image');
+          heroImg.src = ESTETICA_CONFIG.hero.image;
+          heroImg.alt = ESTETICA_CONFIG.hero.imageAlt;
+
+          const trustBar = document.getElementById('trust-bar');
+          trustBar.innerHTML = ESTETICA_CONFIG.hero.trustMetrics
+            .map(
+              (item) => `
+              <div>
+                <p class="text-sm font-semibold text-[#2C2623]">${item.title}</p>
+                <p class="text-xs text-[#6E655F] mt-0.5">${item.detail}</p>
+              </div>
+            `
+            )
+            .join('');
+
+          // Experience
+          document.getElementById('experience-title').textContent = ESTETICA_CONFIG.experience.title;
+          document.getElementById('experience-description').textContent = ESTETICA_CONFIG.experience.description;
+          document.getElementById('clinic-image').src = ESTETICA_CONFIG.experience.image;
+
+          document.getElementById('experience-standards').innerHTML = ESTETICA_CONFIG.experience.standards
+            .map(
+              (std) => `
+              <div>
+                <p class="text-sm font-semibold text-[#2C2623]">${std.title}</p>
+                <p class="text-xs text-[#6E655F] leading-relaxed mt-1">${std.detail}</p>
+              </div>
+            `
+            )
+            .join('');
+
+          document.getElementById('specialists-grid').innerHTML = ESTETICA_CONFIG.experience.specialists
+            .map(
+              (sp) => `
+              <article class="rounded-2xl bg-[#FAF8F5] hairline-border p-6 flex flex-col justify-between">
+                <div>
+                  <div class="w-12 h-12 rounded-full bg-[#F2EDE4] hairline-border flex items-center justify-center font-editorial text-lg font-semibold text-[#5B6E5C] mb-5">
+                    ${sp.initials}
+                  </div>
+                  <h4 class="font-editorial text-2xl font-medium text-[#2C2623]">${sp.name}</h4>
+                  <p class="text-xs font-medium text-[#5B6E5C] mt-1 mb-3">${sp.credential}</p>
+                  <p class="text-sm text-[#6E655F] leading-relaxed">${sp.specialty}</p>
+                </div>
+              </article>
+            `
+            )
+            .join('');
+
+          // Testimonials
+          document.getElementById('testimonials-grid').innerHTML = ESTETICA_CONFIG.testimonials
+            .map(
+              (t) => `
+              <article class="rounded-2xl bg-[#F2EDE4]/45 hairline-border p-6 sm:p-7 flex flex-col justify-between">
+                <p class="font-editorial text-xl leading-snug text-[#2C2623] mb-6">“${t.quote}”</p>
+                <div class="pt-4 hairline-t">
+                  <p class="text-sm font-semibold text-[#2C2623]">${t.author}</p>
+                  <p class="text-xs text-[#6E655F] mt-0.5">${t.context}</p>
+                </div>
+              </article>
+            `
+            )
+            .join('');
+
+          // Footer
+          document.getElementById('footer-address').textContent = ESTETICA_CONFIG.contact.address;
+          document.getElementById('footer-contact-line').textContent =
+            `${ESTETICA_CONFIG.contact.whatsappDisplay} · ${ESTETICA_CONFIG.contact.email}`;
+          document.getElementById('footer-hours').innerHTML = ESTETICA_CONFIG.hours
+            .map(
+              (h) => `
+              <li class="flex items-center justify-between gap-4 max-w-xs">
+                <span class="text-[#6E655F]">${h.days}</span>
+                <span class="font-medium text-[#2C2623]">${h.time}</span>
+              </li>
+            `
+            )
+            .join('');
+
+          document.getElementById('footer-whatsapp-btn').href = buildWhatsAppUrl(
+            `Hola ${ESTETICA_CONFIG.brand.name}, quisiera hacer una consulta sobre turnos o tratamientos.`
+          );
+          document.getElementById('footer-map-iframe').src = ESTETICA_CONFIG.contact.mapEmbedUrl;
+          document.getElementById('footer-map-link').href = ESTETICA_CONFIG.contact.mapDirectUrl;
+          document.getElementById('footer-copyright').textContent =
+            `© ${ESTETICA_CONFIG.brand.year} ${ESTETICA_CONFIG.brand.name} · ${ESTETICA_CONFIG.brand.licenseNote}`;
+        }
+
+        // 2. Render Treatment Tabs & Cards
+        function renderTreatmentTabs() {
+          const tabsContainer = document.getElementById('treatment-tabs');
+          tabsContainer.innerHTML = ESTETICA_CONFIG.treatmentCategories
+            .map((cat) => {
+              const isActive = cat.id === activeCategory;
+              return `
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="${isActive}"
+                  data-category="${cat.id}"
+                  class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                    isActive
+                      ? 'bg-[#5B6E5C] text-[#FAF8F5]'
+                      : 'text-[#6E655F] hover:text-[#2C2623]'
+                  }"
+                >
+                  ${cat.label}
+                </button>
+              `;
+            })
+            .join('');
+
+          tabsContainer.querySelectorAll('button[data-category]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              activeCategory = btn.getAttribute('data-category');
+              renderTreatmentTabs();
+              renderTreatments();
+            });
+          });
+        }
+
+        function renderTreatments() {
+          const grid = document.getElementById('treatments-grid');
+          const filtered = ESTETICA_CONFIG.treatments.filter((t) => t.category === activeCategory);
+
+          grid.innerHTML = filtered
+            .map(
+              (item) => `
+              <article class="rounded-2xl bg-[#FAF8F5] hairline-border p-6 sm:p-7 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5">
+                <div>
+                  <p class="text-xs text-[#6E655F] mb-2">${item.protocolTag}</p>
+                  <h3 class="font-editorial text-2xl font-medium text-[#2C2623] leading-snug mb-3">
+                    ${item.name}
+                  </h3>
+                  <p class="text-sm text-[#6E655F] leading-relaxed mb-6">
+                    ${item.benefit}
+                  </p>
+                </div>
+
+                <div>
+                  <div class="flex items-baseline justify-between gap-4 pt-4 pb-5 hairline-t tabular-nums">
+                    <span class="text-xs font-medium text-[#6E655F]">Duración · ${item.duration}</span>
+                    <span class="text-base font-semibold text-[#2C2623]">${item.price}</span>
+                  </div>
+                  <button
+                    type="button"
+                    data-book-treatment="${item.name}"
+                    class="w-full py-3 px-4 rounded-full hairline-border bg-white hover:bg-[#5B6E5C] hover:text-[#FAF8F5] hover:border-[#5B6E5C] text-[#2C2623] text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap cursor-pointer"
+                  >
+                    Reservar este tratamiento
+                  </button>
+                </div>
+              </article>
+            `
+            )
+            .join('');
+
+          grid.querySelectorAll('button[data-book-treatment]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const treatmentName = btn.getAttribute('data-book-treatment');
+              openBookingModal(treatmentName);
+            });
+          });
+        }
+
+        // 3. Render Boutique Products
+        function renderProducts() {
+          const grid = document.getElementById('products-grid');
+          grid.innerHTML = ESTETICA_CONFIG.products
+            .map((product) => {
+              const waMessage = `Hola ${ESTETICA_CONFIG.brand.name}, quisiera consultar disponibilidad y envío del producto: ${product.name} (${product.price}).`;
+              return `
+                <article class="rounded-2xl bg-[#FAF8F5] hairline-border overflow-hidden flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5">
+                  <div>
+                    <div class="editorial-image-wrap aspect-[4/3] bg-[#F2EDE4] overflow-hidden img-fallback-bg">
+                      <img
+                        src="${product.image}"
+                        alt="${product.name}"
+                        referrerPolicy="no-referrer"
+                        class="w-full h-full object-cover"
+                        onerror="this.style.display='none'"
+                      />
+                    </div>
+                    <div class="p-5">
+                      <p class="text-xs text-[#5B6E5C] font-medium mb-1.5">${product.skinType}</p>
+                      <h3 class="text-base font-semibold text-[#2C2623] leading-snug mb-2">
+                        ${product.name}
+                      </h3>
+                      <p class="text-xs text-[#6E655F] leading-relaxed">
+                        ${product.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="px-5 pb-5 pt-3 hairline-t flex items-center justify-between gap-3">
+                    <span class="text-[15px] font-semibold text-[#2C2623] tabular-nums">${product.price}</span>
+                    <a
+                      href="${buildWhatsAppUrl(waMessage)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-4 py-2 rounded-full bg-[#F2EDE4] hover:bg-[#5B6E5C] text-[#2C2623] hover:text-[#FAF8F5] text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0"
+                    >
+                      Consultar / Comprar
+                    </a>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+        }
+
+        // 4. Render FAQs Accordion
+        function renderFaqs() {
+          const list = document.getElementById('faq-list');
+          list.innerHTML = ESTETICA_CONFIG.faqs
+            .map(
+              (faq, idx) => `
+              <div class="faq-item py-5" data-open="${idx === 0 ? 'true' : 'false'}">
+                <button
+                  type="button"
+                  aria-expanded="${idx === 0 ? 'true' : 'false'}"
+                  class="faq-trigger w-full flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B6E5C]"
+                >
+                  <span class="text-base font-medium text-[#2C2623]">${faq.question}</span>
+                  <span class="faq-icon text-[#6E655F] shrink-0" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </span>
+                </button>
+                <div class="faq-answer-wrap">
+                  <div class="faq-answer-inner">
+                    <p class="pt-3 text-sm text-[#6E655F] leading-relaxed pr-6">
+                      ${faq.answer}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+
+          list.querySelectorAll('.faq-trigger').forEach((trigger) => {
+            trigger.addEventListener('click', () => {
+              const item = trigger.closest('.faq-item');
+              const isOpen = item.getAttribute('data-open') === 'true';
+              item.setAttribute('data-open', isOpen ? 'false' : 'true');
+              trigger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+            });
+          });
+        }
+
+        // 5. Booking Modal Logic
+        const modal = document.getElementById('booking-modal');
+        const backdrop = document.getElementById('modal-backdrop');
+        const panel = document.getElementById('modal-panel');
+        const treatmentSelect = document.getElementById('booking-treatment');
+        const nameInput = document.getElementById('booking-name');
+        const daySelect = document.getElementById('booking-day');
+        const slotSelect = document.getElementById('booking-slot');
+        const notesInput = document.getElementById('booking-notes');
+        const previewEl = document.getElementById('booking-preview');
+        const waLinkEl = document.getElementById('booking-whatsapp-link');
+        const copyBtn = document.getElementById('copy-message-btn');
+
+        function populateBookingTreatments() {
+          const groups = ESTETICA_CONFIG.treatmentCategories.map((cat) => {
+            const options = ESTETICA_CONFIG.treatments
+              .filter((t) => t.category === cat.id)
+              .map((t) => `<option value="${t.name}">${t.name} (${t.price})</option>`)
+              .join('');
+            return `<optgroup label="${cat.label}">${options}</optgroup>`;
+          });
+          treatmentSelect.innerHTML =
+            `<option value="Evaluación dérmica inicial">Evaluación dérmica inicial (sin cargo)</option>` +
+            groups.join('');
+        }
+
+        function updateBookingMessage() {
+          const patientName = nameInput.value.trim() || 'Paciente';
+          const treatment = treatmentSelect.value;
+          const day = daySelect.value;
+          const slot = slotSelect.value;
+          const notes = notesInput.value.trim();
+
+          let message = `Hola ${ESTETICA_CONFIG.brand.name}, soy ${patientName}. Quisiera reservar un turno:\n• Tratamiento: ${treatment}\n• Día preferido: ${day}\n• Franja horaria: ${slot}`;
+          if (notes) {
+            message += `\n• Observación: ${notes}`;
+          }
+
+          previewEl.textContent = message;
+          waLinkEl.href = buildWhatsAppUrl(message);
+        }
+
+        function openBookingModal(preselectedTreatment) {
+          if (preselectedTreatment) {
+            treatmentSelect.value = preselectedTreatment;
+          }
+          updateBookingMessage();
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+
+          requestAnimationFrame(() => {
+            backdrop.classList.remove('opacity-0');
+            panel.classList.remove('opacity-0', 'scale-95');
+          });
+        }
+
+        function closeBookingModal() {
+          backdrop.classList.add('opacity-0');
+          panel.classList.add('opacity-0', 'scale-95');
+          document.body.style.overflow = '';
+          setTimeout(() => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }, 200);
+        }
+
+        document.querySelectorAll('[data-open-booking]').forEach((btn) => {
+          btn.addEventListener('click', () => openBookingModal());
+        });
+
+        document.getElementById('close-modal-btn').addEventListener('click', closeBookingModal);
+        document.getElementById('cancel-modal-btn').addEventListener('click', closeBookingModal);
+        backdrop.addEventListener('click', closeBookingModal);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+            closeBookingModal();
+          }
+        });
+
+        [nameInput, treatmentSelect, daySelect, slotSelect, notesInput].forEach((el) => {
+          el.addEventListener('input', updateBookingMessage);
+          el.addEventListener('change', updateBookingMessage);
+        });
+
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(previewEl.textContent);
+            copyBtn.textContent = 'Copiado';
+            setTimeout(() => {
+              copyBtn.textContent = 'Copiar texto';
+            }, 1800);
+          } catch {
+            copyBtn.textContent = 'Seleccioná el texto';
+          }
+        });
+
+        // 6. Scroll Reveal via IntersectionObserver
+        function initScrollReveal() {
+          const items = document.querySelectorAll('.reveal-item');
+          if (!('IntersectionObserver' in window)) {
+            items.forEach((el) => el.classList.add('is-visible'));
+            return;
+          }
+          const observer = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+          );
+          items.forEach((el) => observer.observe(el));
+        }
+
+        // Initialize all sections
+        hydrateGeneral();
+        renderTreatmentTabs();
+        renderTreatments();
+        renderProducts();
+        renderFaqs();
+        populateBookingTreatments();
+        updateBookingMessage();
+        initScrollReveal();
+      });
+    </script>
+  </body>
+</html>

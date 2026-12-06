@@ -1,0 +1,6 @@
+{
+  "name": "Salvia & Piel — Centro de Estética y Boutique Skincare",
+  "description": "Plantilla editorial SPA de estética clínica y boutique skincare con configuración centralizada y reserva rápida por WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
