@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+@theme inline {
+  --color-alabaster: rgb(var(--bg-primary));
+  --color-sand: rgb(var(--bg-secondary));
+  --color-surface: rgb(var(--bg-card));
+  --color-espresso: rgb(var(--text-primary));
+  --color-taupe: rgb(var(--text-secondary));
+  --color-sage: rgb(var(--accent));
+  --color-sage-dark: rgb(var(--accent-hover));
+  --color-on-accent: rgb(var(--text-on-accent));
+  --color-terracotta: #b87d64;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
