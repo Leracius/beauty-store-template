@@ -16,11 +16,11 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean UI Sans) -->
+    <!-- Google Fonts: Curated pairings for Botanical, Editorial, Clinical & Atelier styles -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -63,12 +63,60 @@
         --hairline-rgb: 44 38 35;
         --hairline-alpha: 0.08;
         --map-filter: grayscale(82%) sepia(18%) contrast(94%) brightness(101%);
+        --font-display: 'Cormorant Garamond', Georgia, serif;
+        --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --display-tracking: -0.01em;
+        --hero-radius: 180px 180px 16px 16px;
+      }
+
+      /* Style Presets (Typography + Geometry + Silhouette) */
+      html[data-style='botanico'] {
+        --font-display: 'Cormorant Garamond', Georgia, serif;
+        --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --display-tracking: -0.01em;
+        --hero-radius: 180px 180px 16px 16px;
+      }
+
+      html[data-style='editorial'] {
+        --font-display: 'Playfair Display', Georgia, serif;
+        --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+        --display-tracking: -0.02em;
+        --hero-radius: 6px;
+      }
+      html[data-style='editorial'] .rounded-2xl {
+        border-radius: 6px;
+      }
+      html[data-style='editorial'] .rounded-full:not(.swatch-dot) {
+        border-radius: 6px;
+      }
+
+      html[data-style='clinico'] {
+        --font-display: 'Outfit', system-ui, sans-serif;
+        --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --display-tracking: -0.025em;
+        --hero-radius: 20px;
+      }
+      html[data-style='clinico'] .rounded-2xl {
+        border-radius: 12px;
+      }
+      html[data-style='clinico'] .rounded-full:not(.swatch-dot) {
+        border-radius: 10px;
+      }
+
+      html[data-style='atelier'] {
+        --font-display: 'Fraunces', Georgia, serif;
+        --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+        --display-tracking: -0.018em;
+        --hero-radius: 150px 24px 150px 24px;
+      }
+      html[data-style='atelier'] .rounded-2xl {
+        border-radius: 24px;
       }
 
       html {
         background-color: rgb(var(--bg-primary));
         color: rgb(var(--text-primary));
-        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        font-family: var(--font-body);
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
       }
@@ -76,13 +124,20 @@
       body {
         background-color: rgb(var(--bg-primary));
         color: rgb(var(--text-primary));
+        font-family: var(--font-body);
         overflow-x: hidden;
         transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
           color 220ms cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .font-editorial {
-        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-family: var(--font-display);
+        letter-spacing: var(--display-tracking);
+      }
+
+      .hero-frame {
+        border-radius: var(--hero-radius);
+        transition: border-radius 300ms cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .text-balance {
@@ -103,6 +158,11 @@
 
       .hairline-b {
         border-bottom: 1px solid rgb(var(--hairline-rgb) / var(--hairline-alpha));
+      }
+
+      .active-theme-ring {
+        border-color: rgb(var(--accent) / 0.85);
+        box-shadow: inset 0 0 0 1px rgb(var(--accent) / 0.45);
       }
 
       /* Warm desaturated map filter */
@@ -276,10 +336,10 @@
             </p>
           </div>
 
-          <!-- Right Arched Editorial Image Column -->
+          <!-- Right Editorial Image Column -->
           <div class="lg:col-span-5 flex">
             <div
-              class="editorial-image-wrap relative w-full min-h-[420px] lg:min-h-[540px] rounded-t-[180px] rounded-b-2xl overflow-hidden bg-sand hairline-border img-fallback-bg"
+              class="editorial-image-wrap hero-frame relative w-full min-h-[420px] lg:min-h-[540px] overflow-hidden bg-sand hairline-border img-fallback-bg"
             >
               <img
                 id="hero-image"
@@ -551,17 +611,37 @@
       </div>
     </div>
 
-    <!-- Floating Color Palette Switcher -->
-    <div id="palette-switcher-wrap" class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40">
+    <!-- Floating Style & Color Palette Switcher -->
+    <div id="palette-switcher-wrap" class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end">
       <div
         id="palette-popover"
-        role="menu"
-        aria-label="Seleccionar paleta de colores"
-        class="hidden mb-2.5 w-60 rounded-2xl bg-alabaster hairline-border shadow-lg p-2 space-y-1"
+        role="dialog"
+        aria-label="Personalizar estilo y paleta de colores"
+        class="hidden mb-2.5 w-72 sm:w-80 max-h-[72vh] overflow-y-auto rounded-2xl bg-alabaster hairline-border shadow-xl p-3.5 space-y-4"
       >
-        <p class="px-2.5 py-1.5 text-[11px] font-medium text-taupe">Paleta editorial</p>
-        <div id="palette-options" class="space-y-1">
-          <!-- Populated from ESTETICA_CONFIG.palettes -->
+        <!-- Style Presets -->
+        <div>
+          <div class="flex items-center justify-between gap-2 px-1 mb-2">
+            <p class="text-[11px] font-semibold text-taupe">Estilo y tipografía</p>
+            <button
+              type="button"
+              id="theme-reset-btn"
+              class="text-[11px] font-medium text-sage hover:text-espresso transition-colors cursor-pointer"
+            >
+              Restablecer
+            </button>
+          </div>
+          <div id="style-options" class="grid grid-cols-2 gap-1.5">
+            <!-- Populated from ESTETICA_CONFIG.styles -->
+          </div>
+        </div>
+
+        <!-- Color Palettes -->
+        <div class="pt-3 hairline-t">
+          <p class="px-1 text-[11px] font-semibold text-taupe mb-2">Paleta de colores (10)</p>
+          <div id="palette-options" class="grid grid-cols-2 gap-1.5">
+            <!-- Populated from ESTETICA_CONFIG.palettes -->
+          </div>
         </div>
       </div>
 
@@ -574,10 +654,11 @@
         class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-alabaster/95 backdrop-blur-md hairline-border shadow-sm hover:bg-sand text-espresso text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
       >
         <span id="palette-active-swatch" class="flex items-center -space-x-1 shrink-0" aria-hidden="true">
-          <span class="w-3 h-3 rounded-full hairline-border bg-alabaster"></span>
-          <span class="w-3 h-3 rounded-full hairline-border bg-sage"></span>
+          <span class="swatch-dot w-3 h-3 rounded-full hairline-border bg-alabaster"></span>
+          <span class="swatch-dot w-3 h-3 rounded-full hairline-border bg-sand"></span>
+          <span class="swatch-dot w-3 h-3 rounded-full hairline-border bg-sage"></span>
         </span>
-        <span id="palette-toggle-label">Paleta</span>
+        <span id="palette-toggle-label">Estilo y color</span>
       </button>
     </div>
 
@@ -735,6 +816,32 @@
          ======================================================================= -->
     <script>
       const ESTETICA_CONFIG = {
+        styles: [
+          {
+            id: 'botanico',
+            name: 'Botánico Suave',
+            fonts: 'Cormorant + Jakarta',
+            previewFont: '"Cormorant Garamond", Georgia, serif',
+          },
+          {
+            id: 'editorial',
+            name: 'Alta Costura',
+            fonts: 'Playfair + DM Sans',
+            previewFont: '"Playfair Display", Georgia, serif',
+          },
+          {
+            id: 'clinico',
+            name: 'Clínico Moderno',
+            fonts: 'Outfit + Jakarta',
+            previewFont: '"Outfit", system-ui, sans-serif',
+          },
+          {
+            id: 'atelier',
+            name: 'Atelier Orgánico',
+            fonts: 'Fraunces + Manrope',
+            previewFont: '"Fraunces", Georgia, serif',
+          },
+        ],
         palettes: [
           {
             id: 'salvia',
@@ -791,6 +898,96 @@
             },
           },
           {
+            id: 'rosa-te',
+            name: 'Rosa Té & Ciruela',
+            subtitle: 'Parisino empolvado',
+            vars: {
+              bgPrimary: '251 247 247',
+              bgSecondary: '243 233 233',
+              bgCard: '255 252 252',
+              textPrimary: '48 34 37',
+              textSecondary: '115 94 99',
+              accent: '126 76 88',
+              accentHover: '104 60 71',
+              textOnAccent: '251 247 247',
+              hairlineRgb: '48 34 37',
+              hairlineAlpha: '0.09',
+              mapFilter: 'grayscale(80%) sepia(14%) contrast(95%) brightness(101%)',
+            },
+          },
+          {
+            id: 'bruma',
+            name: 'Bruma & Pizarra',
+            subtitle: 'Spa nórdico',
+            vars: {
+              bgPrimary: '246 248 249',
+              bgSecondary: '233 238 241',
+              bgCard: '255 255 255',
+              textPrimary: '30 39 46',
+              textSecondary: '90 103 114',
+              accent: '59 83 102',
+              accentHover: '44 65 82',
+              textOnAccent: '246 248 249',
+              hairlineRgb: '30 39 46',
+              hairlineAlpha: '0.09',
+              mapFilter: 'grayscale(92%) contrast(96%) brightness(101%)',
+            },
+          },
+          {
+            id: 'champagne',
+            name: 'Champagne & Bronce',
+            subtitle: 'Atelier dorado',
+            vars: {
+              bgPrimary: '250 247 240',
+              bgSecondary: '239 233 220',
+              bgCard: '255 253 248',
+              textPrimary: '45 37 28',
+              textSecondary: '110 98 84',
+              accent: '123 92 56',
+              accentHover: '99 73 43',
+              textOnAccent: '250 247 240',
+              hairlineRgb: '45 37 28',
+              hairlineAlpha: '0.09',
+              mapFilter: 'grayscale(74%) sepia(26%) contrast(94%) brightness(100%)',
+            },
+          },
+          {
+            id: 'porcelana',
+            name: 'Porcelana & Jade',
+            subtitle: 'Dermo clínico',
+            vars: {
+              bgPrimary: '247 250 249',
+              bgSecondary: '232 240 238',
+              bgCard: '255 255 255',
+              textPrimary: '27 40 38',
+              textSecondary: '87 105 102',
+              accent: '46 94 84',
+              accentHover: '35 74 66',
+              textOnAccent: '247 250 249',
+              hairlineRgb: '27 40 38',
+              hairlineAlpha: '0.09',
+              mapFilter: 'grayscale(88%) contrast(96%) brightness(102%)',
+            },
+          },
+          {
+            id: 'lino-tinta',
+            name: 'Lino & Azul Tinta',
+            subtitle: 'Mediterráneo',
+            vars: {
+              bgPrimary: '249 247 243',
+              bgSecondary: '236 232 224',
+              bgCard: '255 254 251',
+              textPrimary: '30 36 45',
+              textSecondary: '94 101 112',
+              accent: '45 69 94',
+              accentHover: '34 54 75',
+              textOnAccent: '249 247 243',
+              hairlineRgb: '30 36 45',
+              hairlineAlpha: '0.09',
+              mapFilter: 'grayscale(86%) sepia(10%) contrast(96%) brightness(101%)',
+            },
+          },
+          {
             id: 'nocturno',
             name: 'Carbón & Salvia',
             subtitle: 'Boutique nocturna',
@@ -806,6 +1003,24 @@
               hairlineRgb: '244 240 234',
               hairlineAlpha: '0.12',
               mapFilter: 'grayscale(100%) invert(90%) contrast(92%) brightness(92%)',
+            },
+          },
+          {
+            id: 'obsidiana',
+            name: 'Obsidiana & Arena',
+            subtitle: 'Lujo nocturno',
+            vars: {
+              bgPrimary: '21 19 18',
+              bgSecondary: '33 29 27',
+              bgCard: '28 25 23',
+              textPrimary: '245 239 230',
+              textSecondary: '184 171 156',
+              accent: '199 166 123',
+              accentHover: '214 184 143',
+              textOnAccent: '21 19 18',
+              hairlineRgb: '245 239 230',
+              hairlineAlpha: '0.12',
+              mapFilter: 'grayscale(100%) invert(90%) sepia(16%) contrast(92%) brightness(90%)',
             },
           },
         ],
@@ -1477,22 +1692,53 @@
           items.forEach((el) => observer.observe(el));
         }
 
-        // 7. Color Palette Switcher
-        function initPaletteSwitcher() {
+        // 7. Style & Color Palette Switcher
+        function initThemeStudio() {
           const toggleBtn = document.getElementById('palette-toggle-btn');
           const popover = document.getElementById('palette-popover');
+          const styleOptionsEl = document.getElementById('style-options');
           const optionsEl = document.getElementById('palette-options');
           const toggleLabel = document.getElementById('palette-toggle-label');
-          const STORAGE_KEY = 'estetica_active_palette';
+          const resetBtn = document.getElementById('theme-reset-btn');
+          const PALETTE_KEY = 'estetica_active_palette';
+          const STYLE_KEY = 'estetica_active_style';
 
           let activePaletteId = ESTETICA_CONFIG.palettes[0].id;
+          let activeStyleId = ESTETICA_CONFIG.styles[0].id;
+
           try {
-            const saved = localStorage.getItem(STORAGE_KEY);
-            if (saved && ESTETICA_CONFIG.palettes.some((p) => p.id === saved)) {
-              activePaletteId = saved;
+            const savedPalette = localStorage.getItem(PALETTE_KEY);
+            if (savedPalette && ESTETICA_CONFIG.palettes.some((p) => p.id === savedPalette)) {
+              activePaletteId = savedPalette;
+            }
+            const savedStyle = localStorage.getItem(STYLE_KEY);
+            if (savedStyle && ESTETICA_CONFIG.styles.some((s) => s.id === savedStyle)) {
+              activeStyleId = savedStyle;
             }
           } catch {
             // Ignore storage access errors
+          }
+
+          function updateToggleSummary() {
+            const palette =
+              ESTETICA_CONFIG.palettes.find((p) => p.id === activePaletteId) || ESTETICA_CONFIG.palettes[0];
+            const style =
+              ESTETICA_CONFIG.styles.find((s) => s.id === activeStyleId) || ESTETICA_CONFIG.styles[0];
+            toggleLabel.textContent = `${style.name.split(' ')[0]} · ${palette.name.split(' ')[0]}`;
+          }
+
+          function applyStyle(styleId) {
+            const style =
+              ESTETICA_CONFIG.styles.find((s) => s.id === styleId) || ESTETICA_CONFIG.styles[0];
+            activeStyleId = style.id;
+            document.documentElement.setAttribute('data-style', style.id);
+            try {
+              localStorage.setItem(STYLE_KEY, style.id);
+            } catch {
+              // Ignore storage access errors
+            }
+            updateToggleSummary();
+            renderStyleOptions();
           }
 
           function applyPalette(paletteId) {
@@ -1514,13 +1760,40 @@
             root.style.setProperty('--hairline-alpha', v.hairlineAlpha);
             root.style.setProperty('--map-filter', v.mapFilter);
 
-            toggleLabel.textContent = palette.name;
             try {
-              localStorage.setItem(STORAGE_KEY, palette.id);
+              localStorage.setItem(PALETTE_KEY, palette.id);
             } catch {
               // Ignore storage access errors
             }
+            updateToggleSummary();
             renderPaletteOptions();
+          }
+
+          function renderStyleOptions() {
+            styleOptionsEl.innerHTML = ESTETICA_CONFIG.styles
+              .map((s) => {
+                const isActive = s.id === activeStyleId;
+                return `
+                  <button
+                    type="button"
+                    data-style-id="${s.id}"
+                    aria-pressed="${isActive}"
+                    class="px-2.5 py-2 rounded-xl text-left transition-colors duration-150 cursor-pointer hairline-border ${
+                      isActive ? 'bg-sage text-on-accent border-sage' : 'bg-surface/60 text-espresso hover:bg-sand/70'
+                    }"
+                  >
+                    <span class="block text-xs font-medium truncate" style="font-family: ${s.previewFont}">${s.name}</span>
+                    <span class="block text-[10px] truncate ${isActive ? 'text-on-accent/80' : 'text-taupe'}">${s.fonts}</span>
+                  </button>
+                `;
+              })
+              .join('');
+
+            styleOptionsEl.querySelectorAll('button[data-style-id]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                applyStyle(btn.getAttribute('data-style-id'));
+              });
+            });
           }
 
           function renderPaletteOptions() {
@@ -1530,25 +1803,20 @@
                 return `
                   <button
                     type="button"
-                    role="menuitemradio"
-                    aria-checked="${isActive}"
                     data-palette-id="${p.id}"
-                    class="w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-xl text-left transition-colors duration-150 cursor-pointer ${
-                      isActive ? 'bg-sand text-espresso' : 'text-espresso hover:bg-sand/60'
+                    aria-pressed="${isActive}"
+                    class="w-full flex items-center gap-2 px-2 py-2 rounded-xl text-left transition-colors duration-150 cursor-pointer hairline-border ${
+                      isActive ? 'bg-sand active-theme-ring text-espresso' : 'bg-transparent text-espresso hover:bg-sand/60'
                     }"
                   >
-                    <div class="flex items-center gap-2.5 min-w-0">
-                      <span class="flex items-center -space-x-1 shrink-0" aria-hidden="true">
-                        <span class="w-3.5 h-3.5 rounded-full hairline-border" style="background-color: rgb(${p.vars.bgPrimary})"></span>
-                        <span class="w-3.5 h-3.5 rounded-full hairline-border" style="background-color: rgb(${p.vars.bgSecondary})"></span>
-                        <span class="w-3.5 h-3.5 rounded-full hairline-border" style="background-color: rgb(${p.vars.accent})"></span>
-                      </span>
-                      <span class="min-w-0">
-                        <span class="block text-xs font-medium text-espresso truncate">${p.name}</span>
-                        <span class="block text-[11px] text-taupe truncate">${p.subtitle}</span>
-                      </span>
-                    </div>
-                    ${isActive ? '<span class="text-[11px] font-medium text-sage shrink-0">Activo</span>' : ''}
+                    <span class="flex items-center -space-x-1 shrink-0" aria-hidden="true">
+                      <span class="swatch-dot w-3 h-3 rounded-full hairline-border" style="background-color: rgb(${p.vars.bgPrimary})"></span>
+                      <span class="swatch-dot w-3 h-3 rounded-full hairline-border" style="background-color: rgb(${p.vars.accent})"></span>
+                    </span>
+                    <span class="min-w-0">
+                      <span class="block text-[11px] font-medium text-espresso truncate">${p.name}</span>
+                      <span class="block text-[10px] text-taupe truncate">${p.subtitle}</span>
+                    </span>
                   </button>
                 `;
               })
@@ -1557,7 +1825,6 @@
             optionsEl.querySelectorAll('button[data-palette-id]').forEach((btn) => {
               btn.addEventListener('click', () => {
                 applyPalette(btn.getAttribute('data-palette-id'));
-                closePopover();
               });
             });
           }
@@ -1581,6 +1848,11 @@
             }
           });
 
+          resetBtn.addEventListener('click', () => {
+            applyStyle(ESTETICA_CONFIG.styles[0].id);
+            applyPalette(ESTETICA_CONFIG.palettes[0].id);
+          });
+
           document.addEventListener('click', (e) => {
             const wrap = document.getElementById('palette-switcher-wrap');
             if (!wrap.contains(e.target)) {
@@ -1594,6 +1866,7 @@
             }
           });
 
+          applyStyle(activeStyleId);
           applyPalette(activePaletteId);
         }
 
@@ -1606,7 +1879,7 @@
         populateBookingTreatments();
         updateBookingMessage();
         initScrollReveal();
-        initPaletteSwitcher();
+        initThemeStudio();
       });
     </script>
   </body>
