@@ -31,12 +31,14 @@
         theme: {
           extend: {
             colors: {
-              alabaster: '#FAF8F5',
-              sand: '#F2EDE4',
-              espresso: '#2C2623',
-              taupe: '#6E655F',
-              sage: '#5B6E5C',
-              'sage-dark': '#495A4A',
+              alabaster: 'rgb(var(--bg-primary) / <alpha-value>)',
+              sand: 'rgb(var(--bg-secondary) / <alpha-value>)',
+              surface: 'rgb(var(--bg-card) / <alpha-value>)',
+              espresso: 'rgb(var(--text-primary) / <alpha-value>)',
+              taupe: 'rgb(var(--text-secondary) / <alpha-value>)',
+              sage: 'rgb(var(--accent) / <alpha-value>)',
+              'sage-dark': 'rgb(var(--accent-hover) / <alpha-value>)',
+              'on-accent': 'rgb(var(--text-on-accent) / <alpha-value>)',
               terracotta: '#B87D64',
             },
             fontFamily: {
@@ -50,27 +52,33 @@
 
     <style>
       :root {
-        --bg-primary: #FAF8F5;
-        --bg-secondary: #F2EDE4;
-        --text-primary: #2C2623;
-        --text-secondary: #6E655F;
-        --accent-sage: #5B6E5C;
-        --accent-sage-hover: #495A4A;
-        --hairline: rgba(44, 38, 35, 0.08);
+        --bg-primary: 250 248 245;
+        --bg-secondary: 242 237 228;
+        --bg-card: 255 255 255;
+        --text-primary: 44 38 35;
+        --text-secondary: 110 101 95;
+        --accent: 91 110 92;
+        --accent-hover: 73 90 74;
+        --text-on-accent: 250 248 245;
+        --hairline-rgb: 44 38 35;
+        --hairline-alpha: 0.08;
+        --map-filter: grayscale(82%) sepia(18%) contrast(94%) brightness(101%);
       }
 
       html {
-        background-color: var(--bg-primary);
-        color: var(--text-primary);
+        background-color: rgb(var(--bg-primary));
+        color: rgb(var(--text-primary));
         font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
       }
 
       body {
-        background-color: var(--bg-primary);
-        color: var(--text-primary);
+        background-color: rgb(var(--bg-primary));
+        color: rgb(var(--text-primary));
         overflow-x: hidden;
+        transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+          color 220ms cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .font-editorial {
@@ -86,20 +94,21 @@
       }
 
       .hairline-border {
-        border: 1px solid rgba(44, 38, 35, 0.08);
+        border: 1px solid rgb(var(--hairline-rgb) / var(--hairline-alpha));
       }
 
       .hairline-t {
-        border-top: 1px solid rgba(44, 38, 35, 0.08);
+        border-top: 1px solid rgb(var(--hairline-rgb) / var(--hairline-alpha));
       }
 
       .hairline-b {
-        border-bottom: 1px solid rgba(44, 38, 35, 0.08);
+        border-bottom: 1px solid rgb(var(--hairline-rgb) / var(--hairline-alpha));
       }
 
       /* Warm desaturated map filter */
       .warm-map-filter {
-        filter: grayscale(82%) sepia(18%) contrast(94%) brightness(101%);
+        filter: var(--map-filter);
+        transition: filter 250ms cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       /* Reveal transitions on scroll (respects reduced motion) */
@@ -164,47 +173,47 @@
 
       /* Fallback architectural gradient when an image fails */
       .img-fallback-bg {
-        background: linear-gradient(145deg, #F2EDE4 0%, #E7DFD3 100%);
+        background: linear-gradient(145deg, rgb(var(--bg-secondary)) 0%, rgb(var(--bg-primary)) 100%);
       }
     </style>
   </head>
 
-  <body class="bg-[#FAF8F5] text-[#2C2623] selection:bg-[#5B6E5C]/15 selection:text-[#2C2623]">
+  <body class="bg-alabaster text-espresso selection:bg-sage/15 selection:text-espresso">
     <!-- Top Navigation Bar (Strict 3-Zone Contract: Brand — Links — 1 Primary Action) -->
-    <header class="bg-[#FAF8F5]/95 backdrop-blur-md hairline-b md:sticky md:top-0 z-40">
+    <header class="bg-alabaster/95 backdrop-blur-md hairline-b md:sticky md:top-0 z-40">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-8">
         <!-- Zone 1: Single-line brand wordmark -->
         <a
           href="#inicio"
           id="nav-brand"
-          class="font-editorial text-2xl sm:text-[26px] font-semibold tracking-tight text-[#2C2623] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B6E5C]"
+          class="font-editorial text-2xl sm:text-[26px] font-semibold tracking-tight text-espresso whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage"
         >
           Salvia &amp; Piel
         </a>
 
         <!-- Zone 2: 4 single-line text links -->
-        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8 text-sm font-medium text-[#6E655F]">
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8 text-sm font-medium text-taupe">
           <a
             href="#tratamientos"
-            class="hover:text-[#2C2623] transition-colors duration-150 whitespace-nowrap shrink-0 underline-offset-4 hover:underline"
+            class="hover:text-espresso transition-colors duration-150 whitespace-nowrap shrink-0 underline-offset-4 hover:underline"
           >
             Tratamientos
           </a>
           <a
             href="#tienda"
-            class="hover:text-[#2C2623] transition-colors duration-150 whitespace-nowrap shrink-0 underline-offset-4 hover:underline"
+            class="hover:text-espresso transition-colors duration-150 whitespace-nowrap shrink-0 underline-offset-4 hover:underline"
           >
             Tienda
           </a>
           <a
             href="#nosotras"
-            class="hover:text-[#2C2623] transition-colors duration-150 whitespace-nowrap shrink-0 underline-offset-4 hover:underline"
+            class="hover:text-espresso transition-colors duration-150 whitespace-nowrap shrink-0 underline-offset-4 hover:underline"
           >
             Nosotras
           </a>
           <a
             href="#ubicacion"
-            class="hover:text-[#2C2623] transition-colors duration-150 whitespace-nowrap shrink-0 underline-offset-4 hover:underline"
+            class="hover:text-espresso transition-colors duration-150 whitespace-nowrap shrink-0 underline-offset-4 hover:underline"
           >
             Ubicación
           </a>
@@ -215,7 +224,7 @@
           <button
             type="button"
             data-open-booking
-            class="px-5 py-2.5 rounded-full bg-[#5B6E5C] hover:bg-[#495A4A] text-[#FAF8F5] text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B6E5C]"
+            class="px-5 py-2.5 rounded-full bg-sage hover:bg-sage-dark text-on-accent text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
           >
             Agendar Cita
           </button>
@@ -229,16 +238,16 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           <!-- Left Copy Column -->
           <div class="lg:col-span-7 flex flex-col justify-center">
-            <p id="hero-kicker" class="text-[13px] font-medium tracking-wide text-[#5B6E5C] mb-4">
+            <p id="hero-kicker" class="text-[13px] font-medium tracking-wide text-sage mb-4">
               Estética Clínica · Cuidado Consciente
             </p>
             <h1
               id="hero-headline"
-              class="font-editorial text-[clamp(2.5rem,4.4vw,4rem)] leading-[1.06] font-medium text-[#2C2623] text-balance mb-6"
+              class="font-editorial text-[clamp(2.5rem,4.4vw,4rem)] leading-[1.06] font-medium text-espresso text-balance mb-6"
             >
               Piel saludable, luminosa y en equilibrio real
             </h1>
-            <p id="hero-subtitle" class="text-base sm:text-[17px] leading-[1.65] text-[#6E655F] max-w-xl mb-8">
+            <p id="hero-subtitle" class="text-base sm:text-[17px] leading-[1.65] text-taupe max-w-xl mb-8">
               Protocolos faciales y corporales personalizados con aparatología médica certificada, dermocosmética botánica y atención por especialistas matriculadas.
             </p>
 
@@ -248,21 +257,21 @@
                 type="button"
                 id="hero-primary-cta"
                 data-open-booking
-                class="px-7 py-3.5 rounded-full bg-[#5B6E5C] hover:bg-[#495A4A] text-[#FAF8F5] text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B6E5C]"
+                class="px-7 py-3.5 rounded-full bg-sage hover:bg-sage-dark text-on-accent text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
               >
                 Reservar turno
               </button>
               <a
                 href="#tratamientos"
                 id="hero-secondary-cta"
-                class="px-7 py-3.5 rounded-full hairline-border bg-transparent hover:bg-[#F2EDE4] text-[#2C2623] text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B6E5C]"
+                class="px-7 py-3.5 rounded-full hairline-border bg-transparent hover:bg-sand text-espresso text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
               >
                 Explorar tratamientos
               </a>
             </div>
 
             <!-- Quiet location & clinical note -->
-            <p id="hero-address-note" class="text-xs text-[#6E655F]">
+            <p id="hero-address-note" class="text-xs text-taupe">
               Recoleta, Buenos Aires · Atención con turno previo y diagnóstico dérmico inicial
             </p>
           </div>
@@ -270,7 +279,7 @@
           <!-- Right Arched Editorial Image Column -->
           <div class="lg:col-span-5 flex">
             <div
-              class="editorial-image-wrap relative w-full min-h-[420px] lg:min-h-[540px] rounded-t-[180px] rounded-b-2xl overflow-hidden bg-[#F2EDE4] hairline-border img-fallback-bg"
+              class="editorial-image-wrap relative w-full min-h-[420px] lg:min-h-[540px] rounded-t-[180px] rounded-b-2xl overflow-hidden bg-sand hairline-border img-fallback-bg"
             >
               <img
                 id="hero-image"
@@ -294,12 +303,12 @@
       </section>
 
       <!-- 2. Menú de Tratamientos con Filtros -->
-      <section id="tratamientos" class="bg-[#F2EDE4]/55 hairline-t hairline-b py-16 md:py-24">
+      <section id="tratamientos" class="bg-sand/55 hairline-t hairline-b py-16 md:py-24">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div class="max-w-xl reveal-item">
-              <p class="text-[13px] font-medium text-[#5B6E5C] mb-2">Carta de Protocolos</p>
-              <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-[#2C2623] text-balance">
+              <p class="text-[13px] font-medium text-sage mb-2">Carta de Protocolos</p>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-espresso text-balance">
                 Tratamientos diseñados según tu biología cutánea
               </h2>
             </div>
@@ -309,7 +318,7 @@
               id="treatment-tabs"
               role="tablist"
               aria-label="Categorías de tratamientos"
-              class="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#FAF8F5] hairline-border rounded-full self-start lg:self-auto"
+              class="flex flex-wrap items-center gap-1.5 p-1.5 bg-alabaster hairline-border rounded-full self-start lg:self-auto"
             >
               <!-- Hydrated from ESTETICA_CONFIG.treatmentCategories -->
             </div>
@@ -327,12 +336,12 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-item">
             <div class="max-w-xl">
-              <p class="text-[13px] font-medium text-[#5B6E5C] mb-2">Boutique Dermocosmética</p>
-              <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-[#2C2623] text-balance">
+              <p class="text-[13px] font-medium text-sage mb-2">Boutique Dermocosmética</p>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-espresso text-balance">
                 Fórmulas esenciales para prolongar resultados en casa
               </h2>
             </div>
-            <p class="text-sm text-[#6E655F] max-w-sm">
+            <p class="text-sm text-taupe max-w-sm">
               Activos puros sin fragancias sintéticas. Asesoramiento sin cargo para armar tu rutina diaria.
             </p>
           </div>
@@ -345,12 +354,12 @@
       </section>
 
       <!-- 4. Experiencia y Especialistas -->
-      <section id="nosotras" class="bg-[#F2EDE4]/65 hairline-t hairline-b py-16 md:py-24">
+      <section id="nosotras" class="bg-sand/65 hairline-t hairline-b py-16 md:py-24">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <!-- Architectural Sanctuary Split -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch mb-14 reveal-item">
             <div class="lg:col-span-6">
-              <div class="editorial-image-wrap w-full h-full min-h-[320px] rounded-2xl overflow-hidden bg-[#F2EDE4] hairline-border img-fallback-bg">
+              <div class="editorial-image-wrap w-full h-full min-h-[320px] rounded-2xl overflow-hidden bg-sand hairline-border img-fallback-bg">
                 <img
                   id="clinic-image"
                   src="/src/assets/images/clinic_team_sanctuary_1796523720851.jpg"
@@ -363,11 +372,11 @@
             </div>
 
             <div class="lg:col-span-6 flex flex-col justify-center">
-              <p class="text-[13px] font-medium text-[#5B6E5C] mb-2">Criterio Clínico &amp; Calidez</p>
-              <h2 id="experience-title" class="font-editorial text-3xl sm:text-4xl font-medium text-[#2C2623] text-balance mb-5">
+              <p class="text-[13px] font-medium text-sage mb-2">Criterio Clínico &amp; Calidez</p>
+              <h2 id="experience-title" class="font-editorial text-3xl sm:text-4xl font-medium text-espresso text-balance mb-5">
                 Rigor médico en un entorno pensado para bajar el ritmo
               </h2>
-              <p id="experience-description" class="text-base leading-relaxed text-[#6E655F] mb-8">
+              <p id="experience-description" class="text-base leading-relaxed text-taupe mb-8">
                 Cada protocolo comienza con una evaluación dérmica individual. Trabajamos con insumos descartables, aparatología calibrada y formulaciones libres de fragancias irritantes.
               </p>
 
@@ -379,7 +388,7 @@
 
           <!-- Team Specialists Grid -->
           <div class="reveal-item">
-            <h3 class="font-editorial text-2xl font-medium text-[#2C2623] mb-6">
+            <h3 class="font-editorial text-2xl font-medium text-espresso mb-6">
               Equipo profesional
             </h3>
             <div id="specialists-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -396,12 +405,12 @@
           <div class="mb-20 reveal-item">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
-                <p class="text-[13px] font-medium text-[#5B6E5C] mb-2">Experiencia de Pacientes</p>
-                <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-[#2C2623]">
+                <p class="text-[13px] font-medium text-sage mb-2">Experiencia de Pacientes</p>
+                <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-espresso">
                   Resultados reales, sin exageraciones
                 </h2>
               </div>
-              <p id="testimonials-summary" class="text-sm text-[#6E655F] tabular-nums">
+              <p id="testimonials-summary" class="text-sm text-taupe tabular-nums">
                 4.9 ★ promedio · 640+ reseñas verificadas
               </p>
             </div>
@@ -414,16 +423,16 @@
           <!-- FAQ Accordion -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-14 hairline-t reveal-item">
             <div class="lg:col-span-4">
-              <p class="text-[13px] font-medium text-[#5B6E5C] mb-2">Información Útil</p>
-              <h2 class="font-editorial text-3xl font-medium text-[#2C2623] text-balance mb-3">
+              <p class="text-[13px] font-medium text-sage mb-2">Información Útil</p>
+              <h2 class="font-editorial text-3xl font-medium text-espresso text-balance mb-3">
                 Preguntas frecuentes antes de tu visita
               </h2>
-              <p class="text-sm text-[#6E655F] leading-relaxed">
+              <p class="text-sm text-taupe leading-relaxed">
                 Resolvemos las dudas habituales sobre medios de pago, reprogramaciones y compras en la boutique.
               </p>
             </div>
 
-            <div id="faq-list" class="lg:col-span-8 divide-y divide-[#2C2623]/10 hairline-t hairline-b">
+            <div id="faq-list" class="lg:col-span-8 divide-y divide-espresso/10 hairline-t hairline-b">
               <!-- Hydrated from ESTETICA_CONFIG.faqs -->
             </div>
           </div>
@@ -432,35 +441,35 @@
     </main>
 
     <!-- 6. Ubicación & Footer Dividido -->
-    <footer id="ubicacion" class="bg-[#F2EDE4] hairline-t pt-16 pb-24 md:pb-12">
+    <footer id="ubicacion" class="bg-sand hairline-t pt-16 pb-24 md:pb-12">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 hairline-b">
           <!-- Left Contact & Hours Info -->
           <div class="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <p class="text-[13px] font-medium text-[#5B6E5C] mb-2">Visitanos</p>
-              <h2 id="footer-brand" class="font-editorial text-3xl sm:text-4xl font-medium text-[#2C2623] mb-6">
+              <p class="text-[13px] font-medium text-sage mb-2">Visitanos</p>
+              <h2 id="footer-brand" class="font-editorial text-3xl sm:text-4xl font-medium text-espresso mb-6">
                 Salvia &amp; Piel
               </h2>
 
               <div class="space-y-6 text-sm">
                 <div>
-                  <p class="text-xs font-medium text-[#6E655F] mb-1">Dirección</p>
-                  <p id="footer-address" class="text-[#2C2623] font-medium">
+                  <p class="text-xs font-medium text-taupe mb-1">Dirección</p>
+                  <p id="footer-address" class="text-espresso font-medium">
                     Av. Alvear 1840, Piso 2 · Recoleta, Buenos Aires
                   </p>
                 </div>
 
                 <div>
-                  <p class="text-xs font-medium text-[#6E655F] mb-2">Horarios de atención</p>
-                  <ul id="footer-hours" class="space-y-1.5 text-[#2C2623] tabular-nums">
+                  <p class="text-xs font-medium text-taupe mb-2">Horarios de atención</p>
+                  <ul id="footer-hours" class="space-y-1.5 text-espresso tabular-nums">
                     <!-- Hydrated from ESTETICA_CONFIG.hours -->
                   </ul>
                 </div>
 
                 <div>
-                  <p class="text-xs font-medium text-[#6E655F] mb-1">Contacto directo</p>
-                  <p id="footer-contact-line" class="text-[#2C2623] tabular-nums">
+                  <p class="text-xs font-medium text-taupe mb-1">Contacto directo</p>
+                  <p id="footer-contact-line" class="text-espresso tabular-nums">
                     +54 11 4567-8900 · hola@salviaypiel.com
                   </p>
                 </div>
@@ -473,14 +482,14 @@
                 href="#"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="px-6 py-3 rounded-full bg-[#5B6E5C] hover:bg-[#495A4A] text-[#FAF8F5] text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0"
+                class="px-6 py-3 rounded-full bg-sage hover:bg-sage-dark text-on-accent text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0"
               >
                 Escribir por WhatsApp
               </a>
               <button
                 type="button"
                 data-open-booking
-                class="px-6 py-3 rounded-full hairline-border bg-[#FAF8F5] hover:bg-white text-[#2C2623] text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                class="px-6 py-3 rounded-full hairline-border bg-alabaster hover:bg-surface text-espresso text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Agendar Turno
               </button>
@@ -489,7 +498,7 @@
 
           <!-- Right Warm Desaturated Map Embed -->
           <div class="lg:col-span-7">
-            <div class="relative w-full h-72 sm:h-80 lg:h-full min-h-[300px] rounded-2xl overflow-hidden hairline-border bg-[#E9E2D6]">
+            <div class="relative w-full h-72 sm:h-80 lg:h-full min-h-[300px] rounded-2xl overflow-hidden hairline-border bg-sand">
               <iframe
                 id="footer-map-iframe"
                 title="Mapa de ubicación del centro"
@@ -503,7 +512,7 @@
                 href="https://maps.google.com/?q=Avenida+Alvear+1840+Buenos+Aires"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="absolute bottom-4 right-4 px-4 py-2 rounded-full bg-[#FAF8F5]/95 backdrop-blur-sm hairline-border text-xs font-medium text-[#2C2623] hover:bg-white transition-colors"
+                class="absolute bottom-4 right-4 px-4 py-2 rounded-full bg-alabaster/95 backdrop-blur-sm hairline-border text-xs font-medium text-espresso hover:bg-surface transition-colors"
               >
                 Abrir en Google Maps
               </a>
@@ -512,34 +521,64 @@
         </div>
 
         <!-- Quiet Footer Bottom Bar -->
-        <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#6E655F]">
+        <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-taupe">
           <p id="footer-copyright">
             © 2026 Salvia &amp; Piel · Centro Habilitado · Dirección Médica Mat. 14892
           </p>
           <div class="flex items-center gap-6">
-            <a href="#tratamientos" class="hover:text-[#2C2623] transition-colors">Tratamientos</a>
-            <a href="#tienda" class="hover:text-[#2C2623] transition-colors">Tienda</a>
-            <a href="#nosotras" class="hover:text-[#2C2623] transition-colors">Especialistas</a>
+            <a href="#tratamientos" class="hover:text-espresso transition-colors">Tratamientos</a>
+            <a href="#tienda" class="hover:text-espresso transition-colors">Tienda</a>
+            <a href="#nosotras" class="hover:text-espresso transition-colors">Especialistas</a>
           </div>
         </div>
       </div>
     </footer>
 
     <!-- Mobile Sticky Bottom CTA (compact 56px height, <15% viewport cap) -->
-    <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md hairline-t px-4 py-2.5">
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-alabaster/95 backdrop-blur-md hairline-t px-4 py-2.5">
       <div class="flex items-center justify-between gap-3">
         <div class="min-w-0">
-          <p id="mobile-sticky-brand" class="text-xs font-semibold text-[#2C2623] truncate">Salvia &amp; Piel</p>
-          <p class="text-[11px] text-[#6E655F] truncate">Turnos y asesoramiento directo</p>
+          <p id="mobile-sticky-brand" class="text-xs font-semibold text-espresso truncate">Salvia &amp; Piel</p>
+          <p class="text-[11px] text-taupe truncate">Turnos y asesoramiento directo</p>
         </div>
         <button
           type="button"
           data-open-booking
-          class="px-5 py-2.5 rounded-full bg-[#5B6E5C] hover:bg-[#495A4A] text-[#FAF8F5] text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          class="px-5 py-2.5 rounded-full bg-sage hover:bg-sage-dark text-on-accent text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           Agendar Turno
         </button>
       </div>
+    </div>
+
+    <!-- Floating Color Palette Switcher -->
+    <div id="palette-switcher-wrap" class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40">
+      <div
+        id="palette-popover"
+        role="menu"
+        aria-label="Seleccionar paleta de colores"
+        class="hidden mb-2.5 w-60 rounded-2xl bg-alabaster hairline-border shadow-lg p-2 space-y-1"
+      >
+        <p class="px-2.5 py-1.5 text-[11px] font-medium text-taupe">Paleta editorial</p>
+        <div id="palette-options" class="space-y-1">
+          <!-- Populated from ESTETICA_CONFIG.palettes -->
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="palette-toggle-btn"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-controls="palette-popover"
+        class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-alabaster/95 backdrop-blur-md hairline-border shadow-sm hover:bg-sand text-espresso text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
+      >
+        <span id="palette-active-swatch" class="flex items-center -space-x-1 shrink-0" aria-hidden="true">
+          <span class="w-3 h-3 rounded-full hairline-border bg-alabaster"></span>
+          <span class="w-3 h-3 rounded-full hairline-border bg-sage"></span>
+        </span>
+        <span id="palette-toggle-label">Paleta</span>
+      </button>
     </div>
 
     <!-- Quick Booking Modal -->
@@ -553,18 +592,18 @@
       <!-- Backdrop -->
       <div
         id="modal-backdrop"
-        class="modal-backdrop fixed inset-0 bg-[#2C2623]/45 backdrop-blur-[2px] opacity-0"
+        class="modal-backdrop fixed inset-0 bg-espresso/45 backdrop-blur-[2px] opacity-0"
       ></div>
 
       <!-- Modal Content -->
       <div
         id="modal-panel"
-        class="modal-panel relative z-10 w-full max-w-lg rounded-2xl bg-[#FAF8F5] hairline-border shadow-xl p-6 sm:p-8 opacity-0 scale-95 max-h-[92vh] overflow-y-auto"
+        class="modal-panel relative z-10 w-full max-w-lg rounded-2xl bg-alabaster hairline-border shadow-xl p-6 sm:p-8 opacity-0 scale-95 max-h-[92vh] overflow-y-auto"
       >
         <div class="flex items-start justify-between gap-4 mb-6">
           <div>
-            <p class="text-xs font-medium text-[#5B6E5C] mb-1">Reserva Rápida</p>
-            <h3 id="modal-title" class="font-editorial text-2xl sm:text-3xl font-medium text-[#2C2623]">
+            <p class="text-xs font-medium text-sage mb-1">Reserva Rápida</p>
+            <h3 id="modal-title" class="font-editorial text-2xl sm:text-3xl font-medium text-espresso">
               Agendá tu turno por WhatsApp
             </h3>
           </div>
@@ -572,7 +611,7 @@
             type="button"
             id="close-modal-btn"
             aria-label="Cerrar ventana de reserva"
-            class="w-10 h-10 rounded-full hairline-border flex items-center justify-center text-[#6E655F] hover:text-[#2C2623] hover:bg-[#F2EDE4] transition-colors shrink-0 cursor-pointer"
+            class="w-10 h-10 rounded-full hairline-border flex items-center justify-center text-taupe hover:text-espresso hover:bg-sand transition-colors shrink-0 cursor-pointer"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
               <path d="M18 6L6 18M6 6l12 12" />
@@ -583,25 +622,25 @@
         <form id="booking-form" class="space-y-5">
           <!-- Name -->
           <div>
-            <label for="booking-name" class="block text-xs font-medium text-[#2C2623] mb-1.5">
+            <label for="booking-name" class="block text-xs font-medium text-espresso mb-1.5">
               Tu nombre
             </label>
             <input
               id="booking-name"
               type="text"
               placeholder="Ej. María Laura"
-              class="w-full px-4 py-2.5 rounded-xl bg-white hairline-border text-sm text-[#2C2623] placeholder:text-[#6E655F]/60 focus:outline-none focus:border-[#5B6E5C]"
+              class="w-full px-4 py-2.5 rounded-xl bg-surface hairline-border text-sm text-espresso placeholder:text-taupe/60 focus:outline-none focus:border-sage"
             />
           </div>
 
           <!-- Treatment select -->
           <div>
-            <label for="booking-treatment" class="block text-xs font-medium text-[#2C2623] mb-1.5">
+            <label for="booking-treatment" class="block text-xs font-medium text-espresso mb-1.5">
               Tratamiento de interés
             </label>
             <select
               id="booking-treatment"
-              class="w-full px-4 py-2.5 rounded-xl bg-white hairline-border text-sm text-[#2C2623] focus:outline-none focus:border-[#5B6E5C]"
+              class="w-full px-4 py-2.5 rounded-xl bg-surface hairline-border text-sm text-espresso focus:outline-none focus:border-sage"
             >
               <!-- Populated dynamically -->
             </select>
@@ -610,12 +649,12 @@
           <!-- Day & Time Slot -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="booking-day" class="block text-xs font-medium text-[#2C2623] mb-1.5">
+              <label for="booking-day" class="block text-xs font-medium text-espresso mb-1.5">
                 Preferencia de día
               </label>
               <select
                 id="booking-day"
-                class="w-full px-4 py-2.5 rounded-xl bg-white hairline-border text-sm text-[#2C2623] focus:outline-none focus:border-[#5B6E5C]"
+                class="w-full px-4 py-2.5 rounded-xl bg-surface hairline-border text-sm text-espresso focus:outline-none focus:border-sage"
               >
                 <option value="Esta semana">Esta semana</option>
                 <option value="Próxima semana">Próxima semana</option>
@@ -626,12 +665,12 @@
             </div>
 
             <div>
-              <label for="booking-slot" class="block text-xs font-medium text-[#2C2623] mb-1.5">
+              <label for="booking-slot" class="block text-xs font-medium text-espresso mb-1.5">
                 Franja horaria
               </label>
               <select
                 id="booking-slot"
-                class="w-full px-4 py-2.5 rounded-xl bg-white hairline-border text-sm text-[#2C2623] focus:outline-none focus:border-[#5B6E5C]"
+                class="w-full px-4 py-2.5 rounded-xl bg-surface hairline-border text-sm text-espresso focus:outline-none focus:border-sage"
               >
                 <option value="Mañana (09:30 – 13:00)">Mañana (09:30 – 13:00)</option>
                 <option value="Tarde (13:00 – 17:00)">Tarde (13:00 – 17:00)</option>
@@ -642,30 +681,30 @@
 
           <!-- Optional notes -->
           <div>
-            <label for="booking-notes" class="block text-xs font-medium text-[#2C2623] mb-1.5">
+            <label for="booking-notes" class="block text-xs font-medium text-espresso mb-1.5">
               Observación opcional
             </label>
             <input
               id="booking-notes"
               type="text"
               placeholder="Ej. Primera visita / piel sensible"
-              class="w-full px-4 py-2.5 rounded-xl bg-white hairline-border text-sm text-[#2C2623] placeholder:text-[#6E655F]/60 focus:outline-none focus:border-[#5B6E5C]"
+              class="w-full px-4 py-2.5 rounded-xl bg-surface hairline-border text-sm text-espresso placeholder:text-taupe/60 focus:outline-none focus:border-sage"
             />
           </div>
 
           <!-- Live message preview -->
-          <div class="rounded-xl bg-[#F2EDE4]/80 hairline-border p-4">
+          <div class="rounded-xl bg-sand/80 hairline-border p-4">
             <div class="flex items-center justify-between gap-2 mb-1.5">
-              <p class="text-[11px] font-medium text-[#6E655F]">Vista previa del mensaje</p>
+              <p class="text-[11px] font-medium text-taupe">Vista previa del mensaje</p>
               <button
                 type="button"
                 id="copy-message-btn"
-                class="text-[11px] font-medium text-[#5B6E5C] hover:text-[#2C2623] transition-colors cursor-pointer"
+                class="text-[11px] font-medium text-sage hover:text-espresso transition-colors cursor-pointer"
               >
                 Copiar texto
               </button>
             </div>
-            <p id="booking-preview" class="text-xs leading-relaxed text-[#2C2623] whitespace-pre-line"></p>
+            <p id="booking-preview" class="text-xs leading-relaxed text-espresso whitespace-pre-line"></p>
           </div>
 
           <!-- Submit Actions -->
@@ -675,14 +714,14 @@
               href="#"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex-1 text-center px-6 py-3.5 rounded-full bg-[#5B6E5C] hover:bg-[#495A4A] text-[#FAF8F5] text-sm font-medium transition-colors duration-150 whitespace-nowrap"
+              class="flex-1 text-center px-6 py-3.5 rounded-full bg-sage hover:bg-sage-dark text-on-accent text-sm font-medium transition-colors duration-150 whitespace-nowrap"
             >
               Continuar en WhatsApp
             </a>
             <button
               type="button"
               id="cancel-modal-btn"
-              class="px-5 py-3.5 rounded-full hairline-border text-sm font-medium text-[#6E655F] hover:text-[#2C2623] hover:bg-[#F2EDE4] transition-colors cursor-pointer whitespace-nowrap"
+              class="px-5 py-3.5 rounded-full hairline-border text-sm font-medium text-taupe hover:text-espresso hover:bg-sand transition-colors cursor-pointer whitespace-nowrap"
             >
               Cerrar
             </button>
@@ -696,6 +735,80 @@
          ======================================================================= -->
     <script>
       const ESTETICA_CONFIG = {
+        palettes: [
+          {
+            id: 'salvia',
+            name: 'Salvia & Alabastro',
+            subtitle: 'Botánico clásico',
+            vars: {
+              bgPrimary: '250 248 245',
+              bgSecondary: '242 237 228',
+              bgCard: '255 255 255',
+              textPrimary: '44 38 35',
+              textSecondary: '110 101 95',
+              accent: '91 110 92',
+              accentHover: '73 90 74',
+              textOnAccent: '250 248 245',
+              hairlineRgb: '44 38 35',
+              hairlineAlpha: '0.08',
+              mapFilter: 'grayscale(82%) sepia(18%) contrast(94%) brightness(101%)',
+            },
+          },
+          {
+            id: 'terracota',
+            name: 'Arcilla & Lino',
+            subtitle: 'Solar editorial',
+            vars: {
+              bgPrimary: '251 247 244',
+              bgSecondary: '243 234 226',
+              bgCard: '255 252 249',
+              textPrimary: '49 36 31',
+              textSecondary: '118 98 89',
+              accent: '156 94 69',
+              accentHover: '132 77 55',
+              textOnAccent: '251 247 244',
+              hairlineRgb: '49 36 31',
+              hairlineAlpha: '0.09',
+              mapFilter: 'grayscale(76%) sepia(24%) contrast(95%) brightness(100%)',
+            },
+          },
+          {
+            id: 'marfil',
+            name: 'Piedra & Olivo',
+            subtitle: 'Clínica mineral',
+            vars: {
+              bgPrimary: '247 247 245',
+              bgSecondary: '235 235 230',
+              bgCard: '255 255 253',
+              textPrimary: '28 31 29',
+              textSecondary: '94 99 94',
+              accent: '62 77 60',
+              accentHover: '46 58 45',
+              textOnAccent: '247 247 245',
+              hairlineRgb: '28 31 29',
+              hairlineAlpha: '0.09',
+              mapFilter: 'grayscale(90%) contrast(96%) brightness(102%)',
+            },
+          },
+          {
+            id: 'nocturno',
+            name: 'Carbón & Salvia',
+            subtitle: 'Boutique nocturna',
+            vars: {
+              bgPrimary: '24 22 21',
+              bgSecondary: '34 31 29',
+              bgCard: '30 28 26',
+              textPrimary: '244 240 234',
+              textSecondary: '178 169 158',
+              accent: '139 161 138',
+              accentHover: '158 179 157',
+              textOnAccent: '24 22 21',
+              hairlineRgb: '244 240 234',
+              hairlineAlpha: '0.12',
+              mapFilter: 'grayscale(100%) invert(90%) contrast(92%) brightness(92%)',
+            },
+          },
+        ],
         brand: {
           name: 'Salvia & Piel',
           tagline: 'Estética Clínica & Botánica',
@@ -1003,8 +1116,8 @@
             .map(
               (item) => `
               <div>
-                <p class="text-sm font-semibold text-[#2C2623]">${item.title}</p>
-                <p class="text-xs text-[#6E655F] mt-0.5">${item.detail}</p>
+                <p class="text-sm font-semibold text-espresso">${item.title}</p>
+                <p class="text-xs text-taupe mt-0.5">${item.detail}</p>
               </div>
             `
             )
@@ -1019,8 +1132,8 @@
             .map(
               (std) => `
               <div>
-                <p class="text-sm font-semibold text-[#2C2623]">${std.title}</p>
-                <p class="text-xs text-[#6E655F] leading-relaxed mt-1">${std.detail}</p>
+                <p class="text-sm font-semibold text-espresso">${std.title}</p>
+                <p class="text-xs text-taupe leading-relaxed mt-1">${std.detail}</p>
               </div>
             `
             )
@@ -1029,14 +1142,14 @@
           document.getElementById('specialists-grid').innerHTML = ESTETICA_CONFIG.experience.specialists
             .map(
               (sp) => `
-              <article class="rounded-2xl bg-[#FAF8F5] hairline-border p-6 flex flex-col justify-between">
+              <article class="rounded-2xl bg-alabaster hairline-border p-6 flex flex-col justify-between">
                 <div>
-                  <div class="w-12 h-12 rounded-full bg-[#F2EDE4] hairline-border flex items-center justify-center font-editorial text-lg font-semibold text-[#5B6E5C] mb-5">
+                  <div class="w-12 h-12 rounded-full bg-sand hairline-border flex items-center justify-center font-editorial text-lg font-semibold text-sage mb-5">
                     ${sp.initials}
                   </div>
-                  <h4 class="font-editorial text-2xl font-medium text-[#2C2623]">${sp.name}</h4>
-                  <p class="text-xs font-medium text-[#5B6E5C] mt-1 mb-3">${sp.credential}</p>
-                  <p class="text-sm text-[#6E655F] leading-relaxed">${sp.specialty}</p>
+                  <h4 class="font-editorial text-2xl font-medium text-espresso">${sp.name}</h4>
+                  <p class="text-xs font-medium text-sage mt-1 mb-3">${sp.credential}</p>
+                  <p class="text-sm text-taupe leading-relaxed">${sp.specialty}</p>
                 </div>
               </article>
             `
@@ -1047,11 +1160,11 @@
           document.getElementById('testimonials-grid').innerHTML = ESTETICA_CONFIG.testimonials
             .map(
               (t) => `
-              <article class="rounded-2xl bg-[#F2EDE4]/45 hairline-border p-6 sm:p-7 flex flex-col justify-between">
-                <p class="font-editorial text-xl leading-snug text-[#2C2623] mb-6">“${t.quote}”</p>
+              <article class="rounded-2xl bg-sand/45 hairline-border p-6 sm:p-7 flex flex-col justify-between">
+                <p class="font-editorial text-xl leading-snug text-espresso mb-6">“${t.quote}”</p>
                 <div class="pt-4 hairline-t">
-                  <p class="text-sm font-semibold text-[#2C2623]">${t.author}</p>
-                  <p class="text-xs text-[#6E655F] mt-0.5">${t.context}</p>
+                  <p class="text-sm font-semibold text-espresso">${t.author}</p>
+                  <p class="text-xs text-taupe mt-0.5">${t.context}</p>
                 </div>
               </article>
             `
@@ -1066,8 +1179,8 @@
             .map(
               (h) => `
               <li class="flex items-center justify-between gap-4 max-w-xs">
-                <span class="text-[#6E655F]">${h.days}</span>
-                <span class="font-medium text-[#2C2623]">${h.time}</span>
+                <span class="text-taupe">${h.days}</span>
+                <span class="font-medium text-espresso">${h.time}</span>
               </li>
             `
             )
@@ -1096,8 +1209,8 @@
                   data-category="${cat.id}"
                   class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
-                      ? 'bg-[#5B6E5C] text-[#FAF8F5]'
-                      : 'text-[#6E655F] hover:text-[#2C2623]'
+                      ? 'bg-sage text-on-accent'
+                      : 'text-taupe hover:text-espresso'
                   }"
                 >
                   ${cat.label}
@@ -1122,26 +1235,26 @@
           grid.innerHTML = filtered
             .map(
               (item) => `
-              <article class="rounded-2xl bg-[#FAF8F5] hairline-border p-6 sm:p-7 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5">
+              <article class="rounded-2xl bg-alabaster hairline-border p-6 sm:p-7 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5">
                 <div>
-                  <p class="text-xs text-[#6E655F] mb-2">${item.protocolTag}</p>
-                  <h3 class="font-editorial text-2xl font-medium text-[#2C2623] leading-snug mb-3">
+                  <p class="text-xs text-taupe mb-2">${item.protocolTag}</p>
+                  <h3 class="font-editorial text-2xl font-medium text-espresso leading-snug mb-3">
                     ${item.name}
                   </h3>
-                  <p class="text-sm text-[#6E655F] leading-relaxed mb-6">
+                  <p class="text-sm text-taupe leading-relaxed mb-6">
                     ${item.benefit}
                   </p>
                 </div>
 
                 <div>
                   <div class="flex items-baseline justify-between gap-4 pt-4 pb-5 hairline-t tabular-nums">
-                    <span class="text-xs font-medium text-[#6E655F]">Duración · ${item.duration}</span>
-                    <span class="text-base font-semibold text-[#2C2623]">${item.price}</span>
+                    <span class="text-xs font-medium text-taupe">Duración · ${item.duration}</span>
+                    <span class="text-base font-semibold text-espresso">${item.price}</span>
                   </div>
                   <button
                     type="button"
                     data-book-treatment="${item.name}"
-                    class="w-full py-3 px-4 rounded-full hairline-border bg-white hover:bg-[#5B6E5C] hover:text-[#FAF8F5] hover:border-[#5B6E5C] text-[#2C2623] text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap cursor-pointer"
+                    class="w-full py-3 px-4 rounded-full hairline-border bg-surface hover:bg-sage hover:text-on-accent hover:border-sage text-espresso text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap cursor-pointer"
                   >
                     Reservar este tratamiento
                   </button>
@@ -1166,9 +1279,9 @@
             .map((product) => {
               const waMessage = `Hola ${ESTETICA_CONFIG.brand.name}, quisiera consultar disponibilidad y envío del producto: ${product.name} (${product.price}).`;
               return `
-                <article class="rounded-2xl bg-[#FAF8F5] hairline-border overflow-hidden flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5">
+                <article class="rounded-2xl bg-alabaster hairline-border overflow-hidden flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5">
                   <div>
-                    <div class="editorial-image-wrap aspect-[4/3] bg-[#F2EDE4] overflow-hidden img-fallback-bg">
+                    <div class="editorial-image-wrap aspect-[4/3] bg-sand overflow-hidden img-fallback-bg">
                       <img
                         src="${product.image}"
                         alt="${product.name}"
@@ -1178,23 +1291,23 @@
                       />
                     </div>
                     <div class="p-5">
-                      <p class="text-xs text-[#5B6E5C] font-medium mb-1.5">${product.skinType}</p>
-                      <h3 class="text-base font-semibold text-[#2C2623] leading-snug mb-2">
+                      <p class="text-xs text-sage font-medium mb-1.5">${product.skinType}</p>
+                      <h3 class="text-base font-semibold text-espresso leading-snug mb-2">
                         ${product.name}
                       </h3>
-                      <p class="text-xs text-[#6E655F] leading-relaxed">
+                      <p class="text-xs text-taupe leading-relaxed">
                         ${product.description}
                       </p>
                     </div>
                   </div>
 
                   <div class="px-5 pb-5 pt-3 hairline-t flex items-center justify-between gap-3">
-                    <span class="text-[15px] font-semibold text-[#2C2623] tabular-nums">${product.price}</span>
+                    <span class="text-[15px] font-semibold text-espresso tabular-nums">${product.price}</span>
                     <a
                       href="${buildWhatsAppUrl(waMessage)}"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="px-4 py-2 rounded-full bg-[#F2EDE4] hover:bg-[#5B6E5C] text-[#2C2623] hover:text-[#FAF8F5] text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0"
+                      class="px-4 py-2 rounded-full bg-sand hover:bg-sage text-espresso hover:text-on-accent text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0"
                     >
                       Consultar / Comprar
                     </a>
@@ -1215,10 +1328,10 @@
                 <button
                   type="button"
                   aria-expanded="${idx === 0 ? 'true' : 'false'}"
-                  class="faq-trigger w-full flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B6E5C]"
+                  class="faq-trigger w-full flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage"
                 >
-                  <span class="text-base font-medium text-[#2C2623]">${faq.question}</span>
-                  <span class="faq-icon text-[#6E655F] shrink-0" aria-hidden="true">
+                  <span class="text-base font-medium text-espresso">${faq.question}</span>
+                  <span class="faq-icon text-taupe shrink-0" aria-hidden="true">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
                       <path d="M12 5v14M5 12h14" />
                     </svg>
@@ -1226,7 +1339,7 @@
                 </button>
                 <div class="faq-answer-wrap">
                   <div class="faq-answer-inner">
-                    <p class="pt-3 text-sm text-[#6E655F] leading-relaxed pr-6">
+                    <p class="pt-3 text-sm text-taupe leading-relaxed pr-6">
                       ${faq.answer}
                     </p>
                   </div>
@@ -1364,6 +1477,126 @@
           items.forEach((el) => observer.observe(el));
         }
 
+        // 7. Color Palette Switcher
+        function initPaletteSwitcher() {
+          const toggleBtn = document.getElementById('palette-toggle-btn');
+          const popover = document.getElementById('palette-popover');
+          const optionsEl = document.getElementById('palette-options');
+          const toggleLabel = document.getElementById('palette-toggle-label');
+          const STORAGE_KEY = 'estetica_active_palette';
+
+          let activePaletteId = ESTETICA_CONFIG.palettes[0].id;
+          try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved && ESTETICA_CONFIG.palettes.some((p) => p.id === saved)) {
+              activePaletteId = saved;
+            }
+          } catch {
+            // Ignore storage access errors
+          }
+
+          function applyPalette(paletteId) {
+            const palette =
+              ESTETICA_CONFIG.palettes.find((p) => p.id === paletteId) || ESTETICA_CONFIG.palettes[0];
+            activePaletteId = palette.id;
+            const root = document.documentElement;
+            const v = palette.vars;
+
+            root.style.setProperty('--bg-primary', v.bgPrimary);
+            root.style.setProperty('--bg-secondary', v.bgSecondary);
+            root.style.setProperty('--bg-card', v.bgCard);
+            root.style.setProperty('--text-primary', v.textPrimary);
+            root.style.setProperty('--text-secondary', v.textSecondary);
+            root.style.setProperty('--accent', v.accent);
+            root.style.setProperty('--accent-hover', v.accentHover);
+            root.style.setProperty('--text-on-accent', v.textOnAccent);
+            root.style.setProperty('--hairline-rgb', v.hairlineRgb);
+            root.style.setProperty('--hairline-alpha', v.hairlineAlpha);
+            root.style.setProperty('--map-filter', v.mapFilter);
+
+            toggleLabel.textContent = palette.name;
+            try {
+              localStorage.setItem(STORAGE_KEY, palette.id);
+            } catch {
+              // Ignore storage access errors
+            }
+            renderPaletteOptions();
+          }
+
+          function renderPaletteOptions() {
+            optionsEl.innerHTML = ESTETICA_CONFIG.palettes
+              .map((p) => {
+                const isActive = p.id === activePaletteId;
+                return `
+                  <button
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked="${isActive}"
+                    data-palette-id="${p.id}"
+                    class="w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-xl text-left transition-colors duration-150 cursor-pointer ${
+                      isActive ? 'bg-sand text-espresso' : 'text-espresso hover:bg-sand/60'
+                    }"
+                  >
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="flex items-center -space-x-1 shrink-0" aria-hidden="true">
+                        <span class="w-3.5 h-3.5 rounded-full hairline-border" style="background-color: rgb(${p.vars.bgPrimary})"></span>
+                        <span class="w-3.5 h-3.5 rounded-full hairline-border" style="background-color: rgb(${p.vars.bgSecondary})"></span>
+                        <span class="w-3.5 h-3.5 rounded-full hairline-border" style="background-color: rgb(${p.vars.accent})"></span>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block text-xs font-medium text-espresso truncate">${p.name}</span>
+                        <span class="block text-[11px] text-taupe truncate">${p.subtitle}</span>
+                      </span>
+                    </div>
+                    ${isActive ? '<span class="text-[11px] font-medium text-sage shrink-0">Activo</span>' : ''}
+                  </button>
+                `;
+              })
+              .join('');
+
+            optionsEl.querySelectorAll('button[data-palette-id]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                applyPalette(btn.getAttribute('data-palette-id'));
+                closePopover();
+              });
+            });
+          }
+
+          function openPopover() {
+            popover.classList.remove('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'true');
+          }
+
+          function closePopover() {
+            popover.classList.add('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+          }
+
+          toggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (popover.classList.contains('hidden')) {
+              openPopover();
+            } else {
+              closePopover();
+            }
+          });
+
+          document.addEventListener('click', (e) => {
+            const wrap = document.getElementById('palette-switcher-wrap');
+            if (!wrap.contains(e.target)) {
+              closePopover();
+            }
+          });
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !popover.classList.contains('hidden')) {
+              closePopover();
+            }
+          });
+
+          applyPalette(activePaletteId);
+        }
+
         // Initialize all sections
         hydrateGeneral();
         renderTreatmentTabs();
@@ -1373,6 +1606,7 @@
         populateBookingTreatments();
         updateBookingMessage();
         initScrollReveal();
+        initPaletteSwitcher();
       });
     </script>
   </body>
