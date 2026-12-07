@@ -1,5 +1,8 @@
-import {createRoot} from 'react-dom/client';
-import App from './App.tsx';
-import './index.css';
+import { createRoot } from 'react-dom/client';
+import { Header3DEmblem } from './components/Header3DEmblem.tsx';
 
-createRoot(document.getElementById('root')!).render(<App />);
+const mountNode = document.getElementById('header-3d-root') ?? document.getElementById('root');
+
+if (mountNode) {
+  createRoot(mountNode).render(<Header3DEmblem />);
+}

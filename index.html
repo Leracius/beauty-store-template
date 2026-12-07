@@ -242,13 +242,22 @@
     <!-- Top Navigation Bar (Strict 3-Zone Contract: Brand — Links — 1 Primary Action) -->
     <header class="bg-alabaster/95 backdrop-blur-md hairline-b md:sticky md:top-0 z-40">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-8">
-        <!-- Zone 1: Single-line brand wordmark -->
+        <!-- Zone 1: Compact 3D botanical emblem + single-line brand wordmark -->
         <a
           href="#inicio"
-          id="nav-brand"
-          class="font-editorial text-2xl sm:text-[26px] font-semibold tracking-tight text-espresso whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage"
+          class="inline-flex items-center gap-2.5 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage"
         >
-          Salvia &amp; Piel
+          <span
+            id="header-3d-root"
+            class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 inline-flex items-center justify-center"
+            aria-hidden="true"
+          ></span>
+          <span
+            id="nav-brand"
+            class="font-editorial text-2xl sm:text-[26px] font-semibold tracking-tight text-espresso whitespace-nowrap"
+          >
+            Salvia &amp; Piel
+          </span>
         </a>
 
         <!-- Zone 2: 4 single-line text links -->
@@ -1882,5 +1891,6 @@
         initThemeStudio();
       });
     </script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
