@@ -15,6 +15,8 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link id="app-favicon" rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
 
     <!-- Google Fonts: Curated pairings for Botanical, Editorial, Clinical & Atelier styles -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -301,7 +303,7 @@
       </div>
     </header>
 
-    <main id="inicio" class="pb-20 md:pb-0">
+    <main id="inicio" class="pb-28 md:pb-0">
       <!-- 1. Hero Section (Split Editorial Layout) -->
       <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 md:pt-16 md:pb-16">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
@@ -387,7 +389,7 @@
               id="treatment-tabs"
               role="tablist"
               aria-label="Categorías de tratamientos"
-              class="flex flex-wrap items-center gap-1.5 p-1.5 bg-alabaster hairline-border rounded-full self-start lg:self-auto"
+              class="flex flex-wrap items-center gap-2 w-full lg:w-auto lg:max-w-[56%] lg:justify-end min-w-0"
             >
               <!-- Hydrated from ESTETICA_CONFIG.treatmentCategories -->
             </div>
@@ -545,20 +547,20 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3 mt-8">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 mt-8">
               <a
                 id="footer-whatsapp-btn"
                 href="#"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="px-6 py-3 rounded-full bg-sage hover:bg-sage-dark text-on-accent text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0"
+                class="text-center px-6 py-3.5 sm:py-3 rounded-full bg-sage hover:bg-sage-dark text-on-accent text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0"
               >
                 Escribir por WhatsApp
               </a>
               <button
                 type="button"
                 data-open-booking
-                class="px-6 py-3 rounded-full hairline-border bg-alabaster hover:bg-surface text-espresso text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                class="text-center px-6 py-3.5 sm:py-3 rounded-full hairline-border bg-alabaster hover:bg-surface text-espresso text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Agendar Turno
               </button>
@@ -603,17 +605,17 @@
       </div>
     </footer>
 
-    <!-- Mobile Sticky Bottom CTA (compact 56px height, <15% viewport cap) -->
-    <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-alabaster/95 backdrop-blur-md hairline-t px-4 py-2.5">
-      <div class="flex items-center justify-between gap-3">
+    <!-- Mobile Sticky Bottom CTA -->
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-alabaster/95 backdrop-blur-md hairline-t px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-10px_28px_-14px_rgba(44,38,35,0.14)]">
+      <div class="flex items-center justify-between gap-3.5">
         <div class="min-w-0">
-          <p id="mobile-sticky-brand" class="text-xs font-semibold text-espresso truncate">Salvia &amp; Piel</p>
-          <p class="text-[11px] text-taupe truncate">Turnos y asesoramiento directo</p>
+          <p id="mobile-sticky-brand" class="text-[15px] font-semibold text-espresso leading-tight truncate">Salvia &amp; Piel</p>
+          <p class="text-xs text-taupe truncate mt-0.5">Turnos y asesoramiento directo</p>
         </div>
         <button
           type="button"
           data-open-booking
-          class="px-5 py-2.5 rounded-full bg-sage hover:bg-sage-dark text-on-accent text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          class="px-6 py-3.5 min-h-[48px] rounded-full bg-sage hover:bg-sage-dark text-on-accent text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           Agendar Turno
         </button>
@@ -621,7 +623,7 @@
     </div>
 
     <!-- Floating Style & Color Palette Switcher -->
-    <div id="palette-switcher-wrap" class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end">
+    <div id="palette-switcher-wrap" class="fixed bottom-24 right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end">
       <div
         id="palette-popover"
         role="dialog"
@@ -1431,10 +1433,10 @@
                   role="tab"
                   aria-selected="${isActive}"
                   data-category="${cat.id}"
-                  class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                  class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors duration-150 max-w-full truncate cursor-pointer ${
                     isActive
-                      ? 'bg-sage text-on-accent'
-                      : 'text-taupe hover:text-espresso'
+                      ? 'bg-sage text-on-accent border border-transparent'
+                      : 'bg-alabaster hairline-border text-taupe hover:text-espresso hover:bg-surface'
                   }"
                 >
                   ${cat.label}
@@ -1768,6 +1770,15 @@
             root.style.setProperty('--hairline-rgb', v.hairlineRgb);
             root.style.setProperty('--hairline-alpha', v.hairlineAlpha);
             root.style.setProperty('--map-filter', v.mapFilter);
+
+            const faviconEl = document.getElementById('app-favicon');
+            if (faviconEl) {
+              const bg = `rgb(${v.bgPrimary.replace(/\s+/g, ',')})`;
+              const accent = `rgb(${v.accent.replace(/\s+/g, ',')})`;
+              const stroke = `rgb(${v.textPrimary.replace(/\s+/g, ',')})`;
+              const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="2" y="2" width="60" height="60" rx="16" fill="${bg}" stroke="${stroke}" stroke-opacity="0.14" stroke-width="2"/><circle cx="32" cy="32" r="20" stroke="${accent}" stroke-opacity="0.24" stroke-width="1.5"/><path d="M32 13C23.5 23.2 20.5 31.4 20.5 38.2C20.5 44.7 25.6 50 32 50C38.4 50 43.5 44.7 43.5 38.2C43.5 31.4 40.5 23.2 32 13Z" fill="${accent}" fill-opacity="0.18" stroke="${accent}" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 21V44" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/><circle cx="32" cy="37.5" r="4.5" fill="#C8A76E"/></svg>`;
+              faviconEl.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(svg)}`);
+            }
 
             try {
               localStorage.setItem(PALETTE_KEY, palette.id);
