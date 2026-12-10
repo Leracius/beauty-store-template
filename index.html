@@ -237,10 +237,57 @@
       .img-fallback-bg {
         background: linear-gradient(145deg, rgb(var(--bg-secondary)) 0%, rgb(var(--bg-primary)) 100%);
       }
+
+      /* Top Scrolling Text Banner (Marquee) */
+      @keyframes top-marquee-scroll {
+        0% {
+          transform: translate3d(0, 0, 0);
+        }
+        100% {
+          transform: translate3d(-50%, 0, 0);
+        }
+      }
+
+      .top-marquee-track {
+        display: flex;
+        width: max-content;
+        will-change: transform;
+        animation: top-marquee-scroll var(--marquee-duration, 26s) linear infinite;
+      }
+
+      #top-marquee-banner:hover .top-marquee-track,
+      #top-marquee-banner:focus-within .top-marquee-track {
+        animation-play-state: paused;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .top-marquee-track {
+          animation: none;
+          width: 100%;
+          justify-content: center;
+        }
+        .top-marquee-clone,
+        .top-marquee-repeat {
+          display: none;
+        }
+      }
     </style>
   </head>
 
   <body class="bg-alabaster text-espresso selection:bg-sage/15 selection:text-espresso">
+    <!-- Top Scrolling Text Banner (Customizable from Style & Color Panel) -->
+    <div
+      id="top-marquee-banner"
+      role="region"
+      aria-label="Avisos destacados"
+      class="relative overflow-hidden hairline-b bg-sage text-on-accent text-[11px] sm:text-xs font-medium tracking-wide transition-colors duration-200 select-none"
+    >
+      <div class="top-marquee-track py-2">
+        <div id="top-marquee-primary" class="flex items-center shrink-0"></div>
+        <div id="top-marquee-clone" class="top-marquee-clone flex items-center shrink-0" aria-hidden="true"></div>
+      </div>
+    </div>
+
     <!-- Top Navigation Bar (Strict 3-Zone Contract: Brand — Links — 1 Primary Action) -->
     <header class="bg-alabaster/95 backdrop-blur-md hairline-b md:sticky md:top-0 z-40">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-8">
@@ -654,6 +701,48 @@
             <!-- Populated from ESTETICA_CONFIG.palettes -->
           </div>
         </div>
+
+        <!-- Scrolling Text Banner Controls -->
+        <div class="pt-3 hairline-t space-y-2.5">
+          <div class="flex items-center justify-between gap-2 px-1">
+            <p class="text-[11px] font-semibold text-taupe">Banner superior</p>
+            <button
+              type="button"
+              id="banner-visibility-btn"
+              aria-pressed="true"
+              class="px-2.5 py-1 rounded-full text-[10px] font-medium hairline-border transition-colors cursor-pointer bg-sage text-on-accent border-sage"
+            >
+              Visible
+            </button>
+          </div>
+
+          <div id="banner-controls-body" class="space-y-2.5">
+            <div>
+              <label for="banner-text-input" class="sr-only">Texto del banner superior</label>
+              <input
+                id="banner-text-input"
+                type="text"
+                maxlength="180"
+                placeholder="Ej: Turnos disponibles · 15% OFF..."
+                class="w-full rounded-xl bg-surface/80 hairline-border px-2.5 py-1.5 text-[11px] text-espresso placeholder:text-taupe/70 focus:outline-none focus:border-sage"
+              />
+            </div>
+
+            <div>
+              <p class="px-1 text-[10px] font-medium text-taupe mb-1.5">Color del banner</p>
+              <div id="banner-tone-options" class="grid grid-cols-2 gap-1.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div>
+              <p class="px-1 text-[10px] font-medium text-taupe mb-1.5">Velocidad de desplazamiento</p>
+              <div id="banner-speed-options" class="grid grid-cols-3 gap-1.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <button
@@ -1040,6 +1129,12 @@
           tagline: 'Estética Clínica & Botánica',
           year: '2026',
           licenseNote: 'Centro Habilitado · Dirección Médica Mat. 14892',
+        },
+        banner: {
+          enabled: true,
+          tone: 'accent',
+          speed: 'normal',
+          text: 'Diagnóstico dérmico inicial sin cargo · Nuevos turnos disponibles esta semana · Envío bonificado en compras desde $75.000',
         },
         contact: {
           whatsappNumber: '5491145678900',
@@ -1711,11 +1806,40 @@
           const optionsEl = document.getElementById('palette-options');
           const toggleLabel = document.getElementById('palette-toggle-label');
           const resetBtn = document.getElementById('theme-reset-btn');
+          const bannerEl = document.getElementById('top-marquee-banner');
+          const bannerPrimaryEl = document.getElementById('top-marquee-primary');
+          const bannerCloneEl = document.getElementById('top-marquee-clone');
+          const bannerVisBtn = document.getElementById('banner-visibility-btn');
+          const bannerControlsBody = document.getElementById('banner-controls-body');
+          const bannerTextInput = document.getElementById('banner-text-input');
+          const bannerToneOptionsEl = document.getElementById('banner-tone-options');
+          const bannerSpeedOptionsEl = document.getElementById('banner-speed-options');
+
           const PALETTE_KEY = 'estetica_active_palette';
           const STYLE_KEY = 'estetica_active_style';
+          const BANNER_KEY = 'estetica_banner_config';
+
+          const BANNER_TONES = [
+            { id: 'accent', label: 'Acento', classes: 'bg-sage text-on-accent', swatchVar: '--accent' },
+            { id: 'sand', label: 'Arena', classes: 'bg-sand text-espresso', swatchVar: '--bg-secondary' },
+            { id: 'contrast', label: 'Contraste', classes: 'bg-espresso text-alabaster', swatchVar: '--text-primary' },
+            { id: 'alabaster', label: 'Alabastro', classes: 'bg-alabaster text-espresso', swatchVar: '--bg-primary' },
+          ];
+
+          const BANNER_SPEEDS = [
+            { id: 'slow', label: 'Suave', duration: '38s' },
+            { id: 'normal', label: 'Normal', duration: '24s' },
+            { id: 'fast', label: 'Ágil', duration: '14s' },
+          ];
 
           let activePaletteId = ESTETICA_CONFIG.palettes[0].id;
           let activeStyleId = ESTETICA_CONFIG.styles[0].id;
+          let bannerState = {
+            enabled: ESTETICA_CONFIG.banner.enabled,
+            tone: ESTETICA_CONFIG.banner.tone,
+            speed: ESTETICA_CONFIG.banner.speed,
+            text: ESTETICA_CONFIG.banner.text,
+          };
 
           try {
             const savedPalette = localStorage.getItem(PALETTE_KEY);
@@ -1726,8 +1850,135 @@
             if (savedStyle && ESTETICA_CONFIG.styles.some((s) => s.id === savedStyle)) {
               activeStyleId = savedStyle;
             }
+            const savedBanner = localStorage.getItem(BANNER_KEY);
+            if (savedBanner) {
+              const parsed = JSON.parse(savedBanner);
+              if (parsed && typeof parsed === 'object') {
+                if (typeof parsed.enabled === 'boolean') bannerState.enabled = parsed.enabled;
+                if (BANNER_TONES.some((t) => t.id === parsed.tone)) bannerState.tone = parsed.tone;
+                if (BANNER_SPEEDS.some((s) => s.id === parsed.speed)) bannerState.speed = parsed.speed;
+                if (typeof parsed.text === 'string' && parsed.text.trim()) bannerState.text = parsed.text;
+              }
+            }
           } catch {
             // Ignore storage access errors
+          }
+
+          function saveBannerState() {
+            try {
+              localStorage.setItem(BANNER_KEY, JSON.stringify(bannerState));
+            } catch {
+              // Ignore storage access errors
+            }
+          }
+
+          function buildBannerTrackItems(container, text) {
+            container.textContent = '';
+            const cleanText = text.trim() || ESTETICA_CONFIG.banner.text;
+            for (let i = 0; i < 4; i++) {
+              const span = document.createElement('span');
+              span.className = `inline-flex items-center gap-4 pr-6 whitespace-nowrap${i > 0 ? ' top-marquee-repeat' : ''}`;
+              if (i > 0) {
+                span.setAttribute('aria-hidden', 'true');
+              }
+              const msg = document.createElement('span');
+              msg.textContent = cleanText;
+              const dot = document.createElement('span');
+              dot.textContent = '✦';
+              dot.className = `opacity-65 text-[10px]${i === 0 ? ' top-marquee-repeat' : ''}`;
+              dot.setAttribute('aria-hidden', 'true');
+              span.appendChild(msg);
+              span.appendChild(dot);
+              container.appendChild(span);
+            }
+          }
+
+          function applyBanner() {
+            if (!bannerEl) return;
+            const toneObj = BANNER_TONES.find((t) => t.id === bannerState.tone) || BANNER_TONES[0];
+            const speedObj = BANNER_SPEEDS.find((s) => s.id === bannerState.speed) || BANNER_SPEEDS[1];
+
+            bannerEl.classList.toggle('hidden', !bannerState.enabled);
+            bannerEl.className = `relative overflow-hidden hairline-b text-[11px] sm:text-xs font-medium tracking-wide transition-colors duration-200 select-none ${toneObj.classes}${bannerState.enabled ? '' : ' hidden'}`;
+            bannerEl.style.setProperty('--marquee-duration', speedObj.duration);
+
+            buildBannerTrackItems(bannerPrimaryEl, bannerState.text);
+            buildBannerTrackItems(bannerCloneEl, bannerState.text);
+
+            if (bannerTextInput && bannerTextInput.value !== bannerState.text) {
+              bannerTextInput.value = bannerState.text;
+            }
+            if (bannerVisBtn) {
+              bannerVisBtn.setAttribute('aria-pressed', String(bannerState.enabled));
+              bannerVisBtn.textContent = bannerState.enabled ? 'Visible' : 'Oculto';
+              bannerVisBtn.className = `px-2.5 py-1 rounded-full text-[10px] font-medium hairline-border transition-colors cursor-pointer ${
+                bannerState.enabled
+                  ? 'bg-sage text-on-accent border-sage'
+                  : 'bg-surface/60 text-taupe hover:text-espresso'
+              }`;
+            }
+            if (bannerControlsBody) {
+              bannerControlsBody.classList.toggle('opacity-50', !bannerState.enabled);
+              bannerControlsBody.classList.toggle('pointer-events-none', !bannerState.enabled);
+            }
+
+            renderBannerToneOptions();
+            renderBannerSpeedOptions();
+          }
+
+          function renderBannerToneOptions() {
+            if (!bannerToneOptionsEl) return;
+            bannerToneOptionsEl.innerHTML = BANNER_TONES.map((tone) => {
+              const isActive = tone.id === bannerState.tone;
+              return `
+                <button
+                  type="button"
+                  data-banner-tone="${tone.id}"
+                  aria-pressed="${isActive}"
+                  class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-[11px] font-medium text-left transition-colors cursor-pointer hairline-border ${
+                    isActive ? 'bg-sand active-theme-ring text-espresso' : 'bg-surface/60 text-espresso hover:bg-sand/60'
+                  }"
+                >
+                  <span class="swatch-dot w-3 h-3 rounded-full hairline-border shrink-0" style="background-color: rgb(var(${tone.swatchVar}))"></span>
+                  <span class="truncate">${tone.label}</span>
+                </button>
+              `;
+            }).join('');
+
+            bannerToneOptionsEl.querySelectorAll('button[data-banner-tone]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                bannerState.tone = btn.getAttribute('data-banner-tone');
+                saveBannerState();
+                applyBanner();
+              });
+            });
+          }
+
+          function renderBannerSpeedOptions() {
+            if (!bannerSpeedOptionsEl) return;
+            bannerSpeedOptionsEl.innerHTML = BANNER_SPEEDS.map((sp) => {
+              const isActive = sp.id === bannerState.speed;
+              return `
+                <button
+                  type="button"
+                  data-banner-speed="${sp.id}"
+                  aria-pressed="${isActive}"
+                  class="px-2 py-1.5 rounded-xl text-[11px] font-medium transition-colors cursor-pointer hairline-border ${
+                    isActive ? 'bg-sage text-on-accent border-sage' : 'bg-surface/60 text-espresso hover:bg-sand/60'
+                  }"
+                >
+                  ${sp.label}
+                </button>
+              `;
+            }).join('');
+
+            bannerSpeedOptionsEl.querySelectorAll('button[data-banner-speed]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                bannerState.speed = btn.getAttribute('data-banner-speed');
+                saveBannerState();
+                applyBanner();
+              });
+            });
           }
 
           function updateToggleSummary() {
@@ -1868,9 +2119,34 @@
             }
           });
 
+          if (bannerVisBtn) {
+            bannerVisBtn.addEventListener('click', () => {
+              bannerState.enabled = !bannerState.enabled;
+              saveBannerState();
+              applyBanner();
+            });
+          }
+
+          if (bannerTextInput) {
+            bannerTextInput.addEventListener('input', (e) => {
+              bannerState.text = e.target.value;
+              saveBannerState();
+              buildBannerTrackItems(bannerPrimaryEl, bannerState.text);
+              buildBannerTrackItems(bannerCloneEl, bannerState.text);
+            });
+          }
+
           resetBtn.addEventListener('click', () => {
             applyStyle(ESTETICA_CONFIG.styles[0].id);
             applyPalette(ESTETICA_CONFIG.palettes[0].id);
+            bannerState = {
+              enabled: ESTETICA_CONFIG.banner.enabled,
+              tone: ESTETICA_CONFIG.banner.tone,
+              speed: ESTETICA_CONFIG.banner.speed,
+              text: ESTETICA_CONFIG.banner.text,
+            };
+            saveBannerState();
+            applyBanner();
           });
 
           document.addEventListener('click', (e) => {
@@ -1888,6 +2164,7 @@
 
           applyStyle(activeStyleId);
           applyPalette(activePaletteId);
+          applyBanner();
         }
 
         // Initialize all sections
